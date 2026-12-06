@@ -17,6 +17,8 @@ const CONTENT = {
   clients: C.CLIENTS,
   platforms: C.PLATFORMS,
   testimonial: C.TESTIMONIAL,
+  experience: C.EXPERIENCE,
+  leaders: C.LEADERS,
   scenarios: C.SCENARIOS,
   challenges: C.CHALLENGES,
   decisions: C.DECISIONS,

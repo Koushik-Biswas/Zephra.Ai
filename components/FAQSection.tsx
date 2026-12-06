@@ -4,7 +4,7 @@ import { vars } from "@/lib/style";
 
 export default function FAQSection() {
   return (
-    <section className="section alt cv" id="faq" aria-labelledby="faq-title">
+    <section className="section" id="faq" aria-labelledby="faq-title">
       <div className="wrap faq">
         <div className="faq-side reveal">
           <div className="eyebrow">Before you get started</div>

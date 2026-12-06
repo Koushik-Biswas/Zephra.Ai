@@ -162,11 +162,42 @@ export const RESULTS = {
 export const CLIENTS = ["Klüber Lubrication", "OKS"];
 export const PLATFORMS = ["Google Ads", "Meta Ads", "LinkedIn Ads"];
 
+/* Testimonial. The quote wording is placeholder copy — have it approved by the person quoted before publishing. */
 export const TESTIMONIAL = {
-  company: "Klüber Lubrication",
-  quote: "[Approved customer testimonial to be added]",
-  person: "[Name · Designation]",
-  status: "Reserved space · not for publication yet",
+  name: "Koushik Raj",
+  role: "Head of Marketing",
+  company: "Eubrics AI",
+  quote: "Zephra helped us focus on the enquiries that actually turn into business. We can see which campaigns bring qualified leads — and we stay in control of every significant change.",
+  photo: "/images/people/koushik-raj.svg",
+  highlights: ["Lead quality", "Sales-informed optimisation", "Approval controls"],
+};
+
+/* Executive audience section — every claim maps to the Zephra homepage source content. */
+export const LEADERS = {
+  eyebrow: "For CMOs, CFOs and growth leaders",
+  title: "Built for the leaders who own growth.",
+  lead: "Whether you own the pipeline or sign off the budget, Zephra shows what marketing spend turns into — and keeps every significant change within the boundaries you set.",
+  roles: [
+    { id: "cmo", role: "CMO · Head of Marketing", title: "Marketing that answers to the pipeline.", icon: "target" as IconName,
+      metric: { lead: "", prefix: "+", value: 60, suffix: "%" }, metricLabel: "qualified high-value leads",
+      points: ["Campaigns judged on lead quality and sales outcomes, not clicks", "Strategy, creative, landing pages and optimisation in one place", "Works alongside your team or agency"] },
+    { id: "cfo", role: "CFO · Finance leader", title: "Every rupee accountable.", icon: "coins" as IconName,
+      metric: { lead: "Up to", prefix: "", value: 30, suffix: "%" }, metricLabel: "lower cost per opportunity",
+      points: ["Spending limits and change boundaries you set", "Approval rules for significant or sensitive changes", "Fixed monthly subscription · Ad spend is separate"] },
+    { id: "ceo", role: "Founder · Business head", title: "Growth without building a marketing team.", icon: "rocket" as IconName,
+      metric: { lead: "", prefix: "", value: 70, suffix: "%" }, metricLabel: "relevant leads generated",
+      points: ["Start with your goals, customer context and budget", "Working for your business 24/7 — you stay in control", "A demo requires no ad-account access"] },
+  ],
+  note: "Figures are selected reported campaign results. Individual outcomes vary.",
+};
+
+/* Co-founder experience (supplied by Zephra). */
+export const EXPERIENCE = {
+  eyebrow: "Leadership experience",
+  title: "Brands our co-founder has led marketing for",
+  brands: ["Bosch", "Klüber Lubrication", "Centena Group", "ScreenCheck"],
+  stat: { prefix: "$", value: 300, suffix: "M+" },
+  statText: "in opportunity pipeline generated across prior marketing roles.",
 };
 
 export const DEMO = {
@@ -218,9 +249,11 @@ export const NAV: NavGroup[] = [
         { label: "+60% qualified high-value leads", text: "Measured over 30 days", href: "/#results", icon: "chart" },
         { label: "Up to 30% lower cost per opportunity", text: "Selected reported result", href: "/#results", icon: "coins" },
         { label: "70% relevant leads", text: "First 100 leads · within 25 days", href: "/#results", icon: "target" },
+        { label: "$300M+ opportunity pipeline", text: "Co-founder's prior marketing roles", href: "/#experience", icon: "layers" },
       ] },
       { title: "Clients & scenarios", items: [
-        { label: "Klüber Lubrication", text: "Customer testimonial", href: "/#proof", icon: "ask" },
+        { label: "Built for CMOs & CFOs", text: "What growth leaders get from Zephra", href: "/#leaders", icon: "shield" },
+        { label: "Koushik Raj · Eubrics AI", text: "Customer testimonial", href: "/#proof", icon: "ask" },
         ...SCENARIOS.map((s, j) => ({ label: s.tag.replace(" · sample scenario", ""), text: s.title, href: "/#intelligence", icon: "search" as IconName, sc: j })),
       ] },
     ],

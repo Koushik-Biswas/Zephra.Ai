@@ -1,3 +1,5 @@
+import { Icon } from "./Icons";
+import { EXPERIENCE, TESTIMONIAL } from "@/lib/content";
 import { vars } from "@/lib/style";
 
 export function ResultsSection() {
@@ -41,20 +43,61 @@ export function ResultsSection() {
   );
 }
 
-/* Placeholder — replace with an approved testimonial before publishing. */
+/* Testimonial (content in lib/content.ts — quote wording needs approval before publishing). */
 export function TestimonialSection() {
+  const t = TESTIMONIAL;
   return (
-    <section className="section cv" id="proof" aria-labelledby="proof-title">
+    <section className="section" id="proof" aria-labelledby="proof-title">
       <div className="wrap">
-        <div className="head center reveal"><div className="eyebrow">Customer testimonial</div><h2 id="proof-title">Hear from Klüber Lubrication.</h2></div>
-        <figure className="card quote reveal">
-          <span className="qmark" aria-hidden="true">“</span>
-          <blockquote>[Approved customer testimonial to be added]</blockquote>
-          <figcaption className="q-attr">
-            <div className="who"><span className="avatar" aria-hidden="true">KL</span><div><strong>Klüber Lubrication</strong><p>[Name · Designation]</p></div></div>
-            <span className="draft">Reserved space · not for publication yet</span>
-          </figcaption>
+        <div className="head center reveal">
+          <p className="eyebrow">Customer testimonial</p>
+          <h2 id="proof-title">Hear from {t.name}, <span className="dim">{t.role}, {t.company}.</span></h2>
+        </div>
+        <figure className="t-card card spot reveal">
+          <div className="t-media">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className="t-photo" src={t.photo} alt={`Portrait of ${t.name}`} width={320} height={320} loading="lazy" decoding="async" />
+            <span className="t-company"><Icon name="check" />{t.company}</span>
+          </div>
+          <div className="t-body">
+            <span className="t-qmark" aria-hidden="true">“</span>
+            <blockquote><p>{t.quote}</p></blockquote>
+            <ul className="t-tags" aria-label="What they value">
+              {t.highlights.map((h) => <li key={h}>{h}</li>)}
+            </ul>
+            <figcaption className="t-attr">
+              <span><strong>{t.name}</strong><span>{t.role} · {t.company}</span></span>
+              <a className="link" href="/demo">See how Zephra could work for you <Icon name="arrow" className="fwd" /></a>
+            </figcaption>
+          </div>
         </figure>
+      </div>
+    </section>
+  );
+}
+
+/* Co-founder experience: brands led and pipeline generated in prior roles. */
+export function ExperienceSection() {
+  const e = EXPERIENCE;
+  return (
+    <section className="section alt" id="experience" aria-labelledby="exp-title">
+      <div className="wrap exp">
+        <div className="exp-copy reveal">
+          <p className="eyebrow">{e.eyebrow}</p>
+          <h2 id="exp-title">{e.title}</h2>
+          <div className="exp-stat">
+            <span className="count" data-pre={e.stat.prefix} data-to={e.stat.value} data-suf={e.stat.suffix}>{e.stat.prefix}{e.stat.value}{e.stat.suffix}</span>
+            <p>{e.statText}</p>
+          </div>
+        </div>
+        <ul className="exp-brands" aria-label="Brands">
+          {e.brands.map((b, j) => (
+            <li key={b} className="exp-brand card spot reveal" style={vars({ "--d": j })}>
+              <span className="exp-mono" aria-hidden="true">{b.split(" ").map((w) => w[0]).join("").slice(0, 2)}</span>
+              <span className="exp-name">{b}</span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

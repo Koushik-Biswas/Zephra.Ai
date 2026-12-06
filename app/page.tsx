@@ -2,7 +2,8 @@ import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
 import IntegrationsSection from "@/components/IntegrationsSection";
 import HowItWorksSection from "@/components/HowItWorksSection";
-import { ResultsSection, TestimonialSection } from "@/components/CustomerProof";
+import { ExperienceSection, ResultsSection, TestimonialSection } from "@/components/CustomerProof";
+import LeadersSection from "@/components/LeadersSection";
 import ProductDashboard from "@/components/ProductDashboard";
 import IntelligenceArchitecture from "@/components/IntelligenceArchitecture";
 import ScenarioExplorer from "@/components/ScenarioExplorer";
@@ -54,6 +55,7 @@ const jsonLd = {
         "Tracking, analytics and continuous optimisation",
         "Spending limits, approval rules and account permissions",
       ],
+      audience: { "@type": "BusinessAudience", audienceType: "CMOs, CFOs, heads of marketing and founders of B2B businesses" },
       publisher: { "@id": `${SITE.url}/#organization` },
     },
     {
@@ -75,12 +77,14 @@ export default function HomePage() {
         <IntegrationsSection />
         <HowItWorksSection />
         <ResultsSection />
+        <LeadersSection />
         <ProductDashboard />
         <IntelligenceArchitecture />
         <ScenarioExplorer />
         <ProblemSolution />
         <AutonomySection />
         <TestimonialSection />
+        <ExperienceSection />
         <FAQSection />
         <FinalCTA />
       </main>

@@ -48,10 +48,11 @@ The site explains Zephra's business in one scroll:
 
 1. **What it is** — an AI performance marketing platform (hero + live decision feed).
 2. **How it works** — an animated, scroll-driven explainer: *Understand → Act → Learn → Optimise*.
-3. **Proof** — selected customer results, clients and a testimonial slot.
-4. **The product** — an interactive six-stage workflow dashboard and scenario explorer.
-5. **Control** — how Zephra decides to *act, ask, investigate or wait* within your rules.
-6. **Next step** — FAQ, pricing summary and a working **Book a demo** flow.
+3. **Who it's for** — CMOs, CFOs and founders, each with the outcome and control they care about.
+4. **Proof** — selected customer results, clients, a testimonial and the co-founder's marketing experience.
+5. **The product** — an interactive six-stage workflow dashboard and scenario explorer.
+6. **Control** — how Zephra decides to *act, ask, investigate or wait* within your rules.
+7. **Next step** — FAQ, pricing summary and a working **Book a demo** flow.
 
 All copy and sample data come from the Zephra homepage source document. Sample figures are clearly labelled as illustrative in the UI.
 
@@ -83,12 +84,19 @@ All copy and sample data come from the Zephra homepage source document. Sample f
     <td><img src="docs/images/results.png" alt="Results section" /><br/><sub><b>Results</b> — count-up metrics with comparisons</sub></td>
   </tr>
   <tr>
+    <td colspan="2"><img src="docs/images/leaders.png" alt="Built for CMOs, CFOs and growth leaders" /><br/><sub><b>Built for growth leaders</b> — what CMOs, CFOs and founders each get</sub></td>
+  </tr>
+  <tr>
     <td><img src="docs/images/product-demo.png" alt="Interactive product dashboard" /><br/><sub><b>Product preview</b> — six-stage workflow dashboard</sub></td>
     <td><img src="docs/images/platform.png" alt="Connected intelligence architecture" /><br/><sub><b>Architecture</b> — capabilities connected through Zephra AI</sub></td>
   </tr>
   <tr>
     <td><img src="docs/images/scenarios.png" alt="Scenario explorer" /><br/><sub><b>Beyond the click</b> — sample optimisation scenarios</sub></td>
     <td><img src="docs/images/autonomy.png" alt="Autonomy with accountability" /><br/><sub><b>Autonomy</b> — Act · Ask · Investigate · Wait</sub></td>
+  </tr>
+  <tr>
+    <td><img src="docs/images/testimonial.png" alt="Customer testimonial" /><br/><sub><b>Testimonial</b> — Koushik Raj, Head of Marketing, Eubrics AI</sub></td>
+    <td><img src="docs/images/experience.png" alt="Co-founder experience" /><br/><sub><b>Leadership experience</b> — brands led · $300M+ pipeline</sub></td>
   </tr>
   <tr>
     <td><img src="docs/images/demo-page.png" alt="Book a demo page" /><br/><sub><b>/demo</b> — Book-a-demo page with working form</sub></td>
@@ -303,7 +311,7 @@ Works on any Node.js host (`npm run build && npm start`) or Vercel.
 
 - [ ] Verify the results figures, baselines and permissions
 - [ ] Replace client-name text with approved logos
-- [ ] Add the approved Klüber Lubrication testimonial
+- [ ] Get the testimonial quote wording approved by Koushik Raj (Eubrics AI) and swap the illustrated portrait for a real photo if desired — see `TESTIMONIAL` in `lib/content.ts`
 - [ ] Set a strong `ZEPHRA_ADMIN_TOKEN` and persistent storage
 - [ ] Confirm the demo thank-you message matches your follow-up process
 
