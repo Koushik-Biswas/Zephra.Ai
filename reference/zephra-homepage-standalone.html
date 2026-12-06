@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Zephra — AI marketing platform that drives better marketing ROI</title>
+<meta name="description" content="Zephra AI creates, runs and optimises campaigns across Google, Meta and LinkedIn, connecting marketing with lead quality and sales outcomes. Explore the product or book a demo.">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#060b10">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Zephra — AI marketing platform that drives better marketing ROI">
+<meta property="og:description" content="Zephra creates, runs and optimises campaigns across Google, Meta and LinkedIn — connecting marketing with lead quality and sales outcomes.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2300c4a1'/%3E%3Cpath d='M10 11h12L10 21h12' fill='none' stroke='%2304231d' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<script>
+/* Theme before first paint: ?theme= (preview only) → saved choice → system preference. */
+(function(){var r=document.documentElement,p=null,s=null,t;
+try{p=new URLSearchParams(location.search).get('theme')}catch(e){}
+try{s=localStorage.getItem('zephra-theme');if(localStorage.getItem('zephra-ann')==='0')r.classList.add('no-ann')}catch(e){}
+t=(p==='light'||p==='dark')?p:(s==='light'||s==='dark')?s:(window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');
+r.setAttribute('data-theme',t);r.classList.add('js');})();
+</script>
+<style>
+/* ═════════ Tokens ═════════ */
+:root{--teal:#00c4a1;--teal-hi:#2ad9ba;--gold:#f2a623;--max:1240px;--nav-h:68px;--r:16px;--r-lg:22px;--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.56,.64,1);
+--font:"Inter","Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",Arial,sans-serif;
+--display:"Inter Display","Inter","Segoe UI Variable Display","Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,Roboto,"Helvetica Neue",Arial,sans-serif;
+--mono:ui-monospace,"Cascadia Code","SF Mono",SFMono-Regular,Menlo,Consolas,monospace;interpolate-size:allow-keywords}
+html[data-theme=light]{color-scheme:light;--bg:#f8f7f4;--bg-2:#f1f1ec;--surface:#fff;--surface-2:#f5f7f5;--surface-3:#e9efec;--line:#e2e6e2;--line-2:#cfd8d3;--text:#0f1923;--muted:#4b5b65;--subtle:#62727c;--accent:#00c4a1;--accent-text:#007c69;--on-accent:#0b1a16;--accent-soft:rgba(0,124,105,.075);--accent-line:rgba(0,124,105,.3);--gold-text:#8f5900;--gold-soft:rgba(242,166,35,.15);--blue-text:#2c6690;--blue-soft:rgba(44,102,144,.09);--neutral:#bdc9c5;--track:#eaefec;--glow:rgba(0,196,161,.17);--grid:rgba(15,25,35,.05);--shadow:0 1px 2px rgba(15,25,35,.04),0 18px 50px -28px rgba(15,25,35,.24);--shadow-lg:0 2px 6px rgba(15,25,35,.04),0 40px 90px -40px rgba(15,25,35,.38);--nav-bg:rgba(248,247,244,.8);--grad-text:linear-gradient(100deg,#006b5b 0%,#00a487 55%,#007c69 100%);--particle:#7d9099}
+html[data-theme=dark],.inverse{color-scheme:dark;--bg:#060b10;--bg-2:#09121a;--surface:#0d1720;--surface-2:#111e28;--surface-3:#182a35;--line:rgba(255,255,255,.075);--line-2:rgba(255,255,255,.14);--text:#eef4f6;--muted:#a2b3bd;--subtle:#7b909c;--accent:#00c4a1;--accent-text:#3ce0bf;--on-accent:#03201a;--accent-soft:rgba(0,196,161,.1);--accent-line:rgba(0,196,161,.34);--gold-text:#f5b544;--gold-soft:rgba(242,166,35,.12);--blue-text:#8fbde0;--blue-soft:rgba(143,189,224,.1);--neutral:#33495a;--track:#172731;--glow:rgba(0,196,161,.2);--grid:rgba(255,255,255,.04);--shadow:inset 0 1px 0 rgba(255,255,255,.04),0 24px 60px -36px rgba(0,0,0,.9);--shadow-lg:inset 0 1px 0 rgba(255,255,255,.05),0 50px 120px -50px #000;--nav-bg:rgba(6,11,16,.72);--grad-text:linear-gradient(100deg,#00c4a1 0%,#9af3df 50%,#00c4a1 100%);--particle:#8fa5b1}
+.inverse{color:var(--text)}
+
+/* ═════════ Base ═════════ */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 20px);-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--bg)}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--text);font:16px/1.6 var(--font);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip}
+body.lock{overflow:hidden}
+h1,h2,h3,h4{margin:0;font-family:var(--display);font-weight:620;letter-spacing:-.035em;line-height:1.1;color:var(--text);text-wrap:balance}
+h2{font-size:clamp(32px,4.1vw,54px);letter-spacing:-.045em;line-height:1.06}
+h3{font-size:20px;line-height:1.25}
+p{margin:0;color:var(--muted);text-wrap:pretty}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+a,button,summary{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+::selection{background:rgba(0,196,161,.3)}
+.i{width:18px;height:18px;flex:none;display:inline-block;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:fixed;left:12px;top:12px;z-index:100;padding:10px 16px;border-radius:10px;background:var(--accent);color:var(--on-accent);font-weight:700;transform:translateY(-200%);transition:transform .2s}
+.skip:focus{transform:none}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;margin-bottom:18px;font:600 11.5px/1.2 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent-text)}
+.eyebrow::before{content:"";width:16px;height:1.5px;border-radius:2px;background:currentColor}
+.mlabel{font:600 10.5px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--subtle)}
+.center{text-align:center}.center .eyebrow{justify-content:center}
+.lead{margin-top:18px;max-width:640px;font-size:clamp(16.5px,1.3vw,19px);line-height:1.6}
+.center .lead{margin-inline:auto}
+.dim{color:var(--subtle)}
+.grad{background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* Buttons & links */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;border:1px solid transparent;font-size:15px;font-weight:650;letter-spacing:-.01em;white-space:nowrap;transition:transform .15s var(--ease),background-color .2s,border-color .2s,box-shadow .25s}
+.btn:active{transform:scale(.965)}
+.btn .i{width:16px;height:16px;transition:transform .2s var(--ease)}
+.btn-primary{background:var(--accent);color:var(--on-accent);box-shadow:0 0 0 1px rgba(0,196,161,.35),0 12px 32px -12px rgba(0,196,161,.6),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn-ghost{border-color:var(--line-2);background:color-mix(in srgb,var(--surface) 55%,transparent);color:var(--text)}
+.btn-sm{min-height:38px;padding:0 16px;font-size:14px}
+.link{display:inline-flex;align-items:center;gap:6px;color:var(--accent-text);font-weight:650;font-size:15px}
+.link .i{width:16px;height:16px;transition:transform .2s var(--ease)}
+@media(hover:hover){.btn-primary:hover{background:var(--teal-hi);box-shadow:0 0 0 1px rgba(0,196,161,.55),0 16px 40px -10px rgba(0,196,161,.6),inset 0 1px 0 rgba(255,255,255,.4)}.btn-ghost:hover{border-color:var(--accent-line);background:var(--surface-2)}.btn:hover .i,.link:hover .i.fwd{transform:translateX(3px)}.link:hover{text-decoration:underline;text-underline-offset:4px}}
+.icon-btn{width:38px;height:38px;display:grid;place-items:center;border-radius:99px;border:1px solid var(--line-2);color:var(--text);transition:background-color .2s,border-color .2s,transform .15s}
+.icon-btn:active{transform:scale(.9)}
+.icon-btn.sm{width:30px;height:30px}.icon-btn.sm .i{width:12px;height:12px}
+@media(hover:hover){.icon-btn:hover{background:var(--surface-2);border-color:var(--accent-line)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow)}
+
+/* Spotlight that follows the pointer (painted beneath content) */
+.spot{position:relative;isolation:isolate;--mx:50%;--my:50%}
+.spot::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:radial-gradient(380px circle at var(--mx) var(--my),var(--glow),transparent 46%);opacity:0;transition:opacity .35s;pointer-events:none}
+@media(hover:hover){.spot:hover::before{opacity:1}}
+
+/* Window chrome shared by product mock-ups */
+.win{position:relative;border-radius:20px;background:var(--surface);border:1px solid var(--line-2);box-shadow:var(--shadow-lg);overflow:hidden}
+.win::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(160deg,var(--accent-line),transparent 38%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.win-bar{display:flex;align-items:center;gap:12px;padding:11px 14px 11px 16px;border-bottom:1px solid var(--line);font-size:12.5px;color:var(--muted);min-width:0}
+.win-bar strong{color:var(--text);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.win-bar .crumb{color:var(--subtle);font-weight:500}
+.wdots{display:flex;gap:6px;flex:none}.wdots i{width:10px;height:10px;border-radius:50%;background:var(--line-2)}
+.win-tag{margin-left:auto;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;font:600 10px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--subtle)}
+.pulse{position:relative;display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);flex:none}
+.pulse::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--accent);animation:ping 2s var(--ease) infinite}
+@keyframes ping{0%{transform:scale(1);opacity:.6}80%,100%{transform:scale(2.8);opacity:0}}
+@keyframes prog{to{transform:scaleX(1)}}
+.swap{animation:swap .45s var(--ease)}
+@keyframes swap{from{opacity:.15;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* ═════════ Announcement ═════════ */
+.announce{position:relative;z-index:31;border-bottom:1px solid var(--line);background:linear-gradient(90deg,var(--bg-2),color-mix(in srgb,var(--accent) 11%,var(--bg-2)),var(--bg-2));font-size:13.5px}
+.no-ann .announce{display:none}
+.announce .wrap{display:flex;align-items:center;justify-content:center;min-height:42px;padding-right:56px}
+.announce a{display:inline-flex;align-items:center;gap:10px;color:var(--text);font-weight:500}
+.announce a .i{width:15px;height:15px;color:var(--accent-text);transition:transform .2s}
+@media(hover:hover){.announce a:hover .i{transform:translateX(3px)}}
+.badge{font:700 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--on-accent);background:var(--accent);padding:5px 8px;border-radius:99px}
+.announce .x{position:absolute;right:14px;top:50%;translate:0 -50%;width:30px;height:30px;display:grid;place-items:center;border-radius:8px;color:var(--subtle)}
+.announce .x:hover{color:var(--text);background:var(--surface-2)}
+
+/* ═════════ Navigation ═════════ */
+.nav{position:sticky;top:0;z-index:30;background:var(--nav-bg);-webkit-backdrop-filter:saturate(1.6) blur(16px);backdrop-filter:saturate(1.6) blur(16px);border-bottom:1px solid transparent;transition:border-color .3s}
+.nav.scrolled{border-bottom-color:var(--line)}
+.nav-in{display:flex;align-items:center;gap:26px;height:var(--nav-h)}
+.wordmark{display:inline-flex;align-items:center;gap:10px;font:750 23px/1 var(--display);letter-spacing:-.06em;color:var(--text);flex:none}
+.wordmark em{font-style:normal;color:var(--accent-text);font-size:.68em;letter-spacing:-.02em;margin-left:-5px;align-self:flex-start;margin-top:1px}
+.mark{width:30px;height:30px;flex:none}
+.nav-links{display:flex;align-items:center;gap:2px;margin-right:auto}
+.nav-links>a,.dd>button{display:inline-flex;align-items:center;gap:5px;height:38px;padding:0 13px;border-radius:99px;font-size:14.5px;font-weight:550;color:var(--muted);transition:color .2s,background-color .2s}
+.nav-links>a:hover,.dd>button:hover,.dd>button[aria-expanded=true]{color:var(--text);background:var(--surface-2)}
+.dd>button .i{width:14px;height:14px;transition:transform .25s var(--ease)}
+.dd>button[aria-expanded=true] .i{transform:rotate(180deg)}
+.nav-right{display:flex;align-items:center;gap:10px;margin-left:auto}
+.nav-login{font-size:14.5px;font-weight:550;color:var(--muted);padding:0 8px}
+.nav-login:hover{color:var(--text)}
+.theme-btn .i{grid-area:1/1;transition:transform .5s var(--spring),opacity .25s}
+[data-theme=dark] .theme-btn .i-moon,[data-theme=light] .theme-btn .i-sun{opacity:0;transform:rotate(-90deg) scale(.4)}
+.menu-btn{display:none}
+.burger{position:relative;width:16px;height:10px}
+.burger i{position:absolute;left:0;right:0;height:1.8px;border-radius:2px;background:currentColor;transition:transform .3s var(--ease),top .3s var(--ease)}
+.burger i:first-child{top:0}.burger i:last-child{top:8px}
+.menu-btn[aria-expanded=true] .burger i:first-child{top:4px;transform:rotate(45deg)}
+.menu-btn[aria-expanded=true] .burger i:last-child{top:4px;transform:rotate(-45deg)}
+.progress{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,var(--accent),#9af3df);transform-origin:left;transform:scaleX(0);display:none}
+@supports (animation-timeline:scroll()){.progress{display:block;animation:prog linear both;animation-timeline:scroll(root)}}
+
+/* Mega menu (positioned against the sticky nav) */
+.mega{position:absolute;left:0;right:0;top:100%;padding-top:10px;pointer-events:none;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .2s,transform .28s var(--ease),visibility .2s}
+.mega.open{opacity:1;visibility:visible;transform:none}
+.mega-in{max-width:var(--max);margin:0 auto;padding:0 28px}
+.mega-card{pointer-events:auto;display:grid;grid-template-columns:1.65fr 1fr;gap:10px;padding:10px;border-radius:22px;background:var(--surface);border:1px solid var(--line-2);box-shadow:var(--shadow-lg)}
+.mega-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 6px}
+.mega-head .link{font-size:13px}
+.mega-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:4px}
+.mega-item{display:flex;gap:14px;align-items:flex-start;padding:13px 14px;border-radius:14px;transition:background-color .15s}
+.mega-item:hover{background:var(--surface-2)}
+.mega-item b{display:block;font-size:14.5px;font-weight:620;color:var(--text);line-height:1.35}
+.mega-item small{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+.tile{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;flex:none;background:var(--accent-soft);color:var(--accent-text);border:1px solid var(--accent-line)}
+.tile .i{width:19px;height:19px}
+.mega-feature{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:10px;padding:24px;border-radius:16px;border:1px solid var(--line);background:radial-gradient(120% 90% at 100% 0%,var(--glow),transparent 60%),var(--surface-2)}
+.mega-feature b{font:620 22px/1.2 var(--display);letter-spacing:-.03em;color:var(--text)}
+.mega-feature>span:not(.mlabel):not(.link):not(.mf-bars){font-size:14px;color:var(--muted)}
+.mf-bars{display:grid;gap:7px;margin:6px 0 4px}
+.mf-bars i{display:block;height:7px;border-radius:99px;background:var(--accent);transform-origin:left;width:var(--w)}
+.mf-bars i:nth-child(n+2){background:var(--neutral)}
+.mega-feature .link{margin-top:auto;font-size:14px}
+
+/* Mobile drawer */
+.drawer{position:fixed;left:0;right:0;bottom:0;top:var(--nav-h);z-index:29;overflow-y:auto;overscroll-behavior:contain;background:var(--bg);opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .25s,transform .3s var(--ease),visibility .25s}
+.drawer.open{opacity:1;visibility:visible;transform:none}
+.drawer-in{display:flex;flex-direction:column;padding-top:12px;padding-bottom:40px}
+.drawer-in>a,.d-group>summary{display:flex;align-items:center;justify-content:space-between;padding:17px 4px;border-bottom:1px solid var(--line);font:600 19px/1.2 var(--display);letter-spacing:-.02em;color:var(--text);list-style:none;cursor:pointer}
+.d-group>summary::-webkit-details-marker{display:none}
+.d-group>summary .i{transition:transform .3s var(--ease)}
+.d-group[open]>summary .i{transform:rotate(180deg)}
+.d-sub{display:grid;gap:2px;padding:8px 0 12px;border-bottom:1px solid var(--line)}
+.d-sub a{display:flex;align-items:center;gap:12px;padding:10px 4px;font-size:15px;color:var(--muted)}
+.d-sub .tile{width:32px;height:32px;border-radius:9px}.d-sub .tile .i{width:16px;height:16px}
+.drawer-cta{display:grid;gap:10px;margin-top:24px}
+.drawer-theme{display:flex;align-items:center;justify-content:space-between;margin-top:22px}
+
+/* ═════════ Hero ═════════ */
+.hero{position:relative;isolation:isolate;overflow:hidden;padding:76px 0 92px}
+.hero-bg{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.hero-bg::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:64px 64px;background-position:center top;-webkit-mask-image:radial-gradient(ellipse 75% 65% at 62% 28%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 75% 65% at 62% 28%,#000 20%,transparent 75%)}
+.orb{position:absolute;border-radius:50%;will-change:transform}
+.o1{width:960px;height:960px;right:-260px;top:-420px;background:radial-gradient(closest-side,var(--glow),transparent);animation:drift 16s ease-in-out infinite alternate}
+.o2{width:640px;height:640px;left:-300px;top:160px;background:radial-gradient(closest-side,rgba(242,166,35,.075),transparent);animation:drift 21s ease-in-out infinite alternate-reverse}
+@keyframes drift{to{transform:translate3d(-70px,60px,0) scale(1.12)}}
+.hero-in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center}
+.hero-copy>*{animation:rise .9s var(--ease) both;animation-delay:calc(var(--i,0)*90ms + 60ms)}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:7px 15px 7px 12px;border:1px solid var(--line-2);border-radius:99px;background:color-mix(in srgb,var(--surface) 70%,transparent);font-size:13px;font-weight:600;color:var(--muted)}
+.hero-title{margin-top:22px;font-size:clamp(38px,4.5vw,62px);line-height:1.05;letter-spacing:-.05em}
+.rot-prefix{display:block}
+.rot-slot{display:grid}
+.rot-word{grid-area:1/1;opacity:0;transform:translateY(.3em);padding-bottom:.06em;transition:opacity .45s var(--ease),transform .6s var(--ease);background:var(--grad-text);-webkit-background-clip:text;background-clip:text;color:transparent}
+.rot-word.on{opacity:1;transform:none}
+.rot-ctl{display:flex;align-items:center;gap:12px;margin-top:16px;color:var(--subtle)}
+.rot-dots{display:flex;align-items:center}
+.rot-dot{display:flex;align-items:center;padding:10px 4px}
+.rot-dot::before{content:"";width:6px;height:6px;border-radius:9px;background:var(--line-2);transition:width .35s var(--ease),background-color .3s}
+.rot-dot:hover::before{background:var(--accent-line)}
+.rot-dot[aria-pressed=true]::before{width:22px;background:var(--accent)}
+.rot-count{font:600 10.5px/1 var(--mono);letter-spacing:.06em}
+.hero-intro{margin-top:20px;max-width:560px;font-size:clamp(16.5px,1.35vw,19px);line-height:1.6}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.trust{display:flex;align-items:center;gap:9px;margin-top:20px;font-size:13.5px;color:var(--muted)}
+.trust .i{width:16px;height:16px;color:var(--accent-text)}
+.hero-visual{position:relative;animation:rise 1.1s .25s var(--ease) both}
+.hero-visual::before{content:"";position:absolute;inset:6% -8% -6% 6%;z-index:-1;background:radial-gradient(closest-side,var(--glow),transparent)}
+
+/* Hero decision console */
+.con-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:14px}
+.con-kpis>div{padding:11px 13px;border-radius:12px;background:var(--surface-2);border:1px solid var(--line);min-width:0}
+.con-kpis span{display:block;font-size:11.5px;color:var(--muted)}
+.con-kpis strong{display:block;font:650 21px/1.3 var(--display);letter-spacing:-.04em;color:var(--text)}
+.con-kpis small{font-size:11px;color:var(--accent-text)}
+.feed{list-style:none;margin:0;padding:0 8px 8px}
+.ev{position:relative;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:13px 12px;border-radius:14px;border:1px solid transparent;cursor:default;transition:background-color .35s,border-color .35s,opacity .35s;opacity:.62}
+.ev.on{background:var(--surface-2);border-color:var(--line);opacity:1}
+.ev-ico{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--cs);color:var(--c)}
+.ev-ico .i{width:17px;height:17px}
+.ev-top{display:flex;align-items:center;gap:8px}
+.ev-tag{font:700 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--c)}
+.ev-state{margin-left:auto;font-size:11px;color:var(--subtle);border:1px solid var(--line);padding:2px 8px;border-radius:99px;white-space:nowrap}
+.ev b{display:block;margin-top:4px;font-size:14px;font-weight:620;line-height:1.35;color:var(--text)}
+.ev p{margin-top:2px;font-size:12.5px;line-height:1.45}
+.ev-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.mini{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 13px;border-radius:99px;border:1px solid var(--line-2);font-size:12.5px;font-weight:650;color:var(--text);transition:transform .12s,background-color .2s}
+.mini:active{transform:scale(.95)}
+.mini.primary{background:var(--accent);border-color:transparent;color:var(--on-accent)}
+.mini:not(.primary):hover{background:var(--surface-3)}
+.ok{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:600;color:var(--accent-text);animation:swap .4s var(--ease)}
+.ok .i{width:15px;height:15px}
+.ev.approved .ev-state{color:var(--accent-text);border-color:var(--accent-line)}
+.ev-prog{position:absolute;left:14px;right:14px;bottom:-1px;height:2px;border-radius:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;opacity:.8}
+.feed.playing .ev.on .ev-prog{animation:prog 3.4s linear forwards}
+.con-foot{display:flex;align-items:center;gap:8px;padding:12px 18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.con-foot .i{width:15px;height:15px;color:var(--accent-text)}
+
+/* ═════════ Clients strip ═════════ */
+.strip{border-block:1px solid var(--line);background:var(--bg-2)}
+.strip .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px 48px;flex-wrap:wrap;padding-block:24px}
+.strip-group{display:flex;align-items:center;gap:14px 22px;flex-wrap:wrap}
+.client{font:700 clamp(19px,2vw,25px)/1 var(--display);letter-spacing:-.045em;color:var(--text);opacity:.9}
+.vsep{width:1px;height:26px;background:var(--line-2)}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:6px 13px 6px 7px;border:1px solid var(--line);border-radius:99px;background:var(--surface);font-size:13.5px;font-weight:600;color:var(--text)}
+.glyph{width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font:800 12px/1 var(--font);background:var(--surface-3)}
+.g-google{color:#4285f4}.g-meta{color:#3b8cff;font-size:15px}.g-li{background:#0a66c2;color:#fff;font-size:11px}
+
+/* ═════════ Sections ═════════ */
+.section{position:relative;padding:116px 0}
+.alt{background:var(--bg-2);border-block:1px solid var(--line)}
+.cv{content-visibility:auto;contain-intrinsic-size:auto 900px}
+.head{max-width:780px;margin-bottom:52px}
+.head.center{margin-inline:auto}
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:calc(var(--d,0)*90ms)}
+.js .reveal.in{opacity:1;transform:none}
+
+/* ═════════ How it works (animated explainer) ═════════ */
+.how-grid{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:28px;align-items:center}
+.how-steps{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.hstep{position:relative;overflow:hidden;display:grid;grid-template-columns:42px minmax(0,1fr);gap:16px;width:100%;padding:18px 20px;text-align:left;border-radius:18px;border:1px solid var(--line);background:var(--surface);transition:border-color .3s,background-color .3s,box-shadow .3s,transform .15s}
+.hstep:active{transform:scale(.99)}
+.hstep:hover{border-color:var(--line-2)}
+.hstep[aria-selected=true]{border-color:var(--accent-line);background:linear-gradient(135deg,var(--accent-soft),transparent 65%),var(--surface);box-shadow:var(--shadow)}
+.hn{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--surface-2);border:1px solid var(--line);color:var(--subtle);transition:background-color .3s,color .3s}
+.hn .i{width:19px;height:19px}
+.hstep[aria-selected=true] .hn{background:var(--accent);color:var(--on-accent);border-color:transparent}
+.ht{min-width:0}
+.ht .mlabel{display:block;margin-top:2px}
+.ht b{display:block;margin-top:3px;font:620 18px/1.3 var(--display);letter-spacing:-.025em;color:var(--text)}
+.hd{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .5s var(--ease),opacity .35s}
+.hd>span{min-height:0;overflow:hidden;font-size:14.5px;line-height:1.55;color:var(--muted)}
+.hd>span>span{display:block;padding-top:6px}
+.hstep[aria-selected=true] .hd{grid-template-rows:1fr;opacity:1}
+.hp{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left}
+.hstep.playing .hp{animation:prog 6.5s linear forwards}
+.how-stage .win-bar .icon-btn{margin-left:4px}
+.scene{display:block;width:100%;height:auto}
+.scene text{font-family:var(--font)}
+.sc-cap{display:flex;align-items:center;gap:10px;min-height:56px;padding:12px 18px;border-top:1px solid var(--line);font-size:14px;color:var(--text)}
+.sc-cap .tile{width:30px;height:30px;border-radius:9px}.sc-cap .tile .i{width:15px;height:15px}
+/* scene parts */
+.s-node{fill:var(--surface-2);stroke:var(--line-2);stroke-width:1}
+.s-title{fill:var(--text);font-size:13px;font-weight:650}
+.s-small{fill:var(--muted);font-size:10.5px}
+.s-mono{fill:var(--subtle);font:600 9px var(--mono);letter-spacing:.08em}
+.s-track{fill:var(--track)}
+.s-fill{fill:var(--accent);transform-box:fill-box;transform-origin:left center;transform:scaleX(var(--s,0));transition:transform 1.1s var(--ease)}
+.s-fill.neutral{fill:var(--neutral)}.s-fill.gold{fill:var(--gold)}
+.s-line{fill:none;stroke:var(--line-2);stroke-width:1.5}
+.s-flow{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-dasharray:3 7;opacity:0;transition:opacity .5s;animation:dash 1s linear infinite}
+.s-flow.gold{stroke:var(--gold)}
+@keyframes dash{to{stroke-dashoffset:-10}}
+.chn,.ctx-g,.fun,.fb-g,.guard,.qtag,.core-g{transition:opacity .6s var(--ease)}
+.chn{opacity:.45}
+.qtag,.fb-g,.guard{opacity:0}
+.ring{transform-box:fill-box;transform-origin:center;animation:spin 14s linear infinite}
+.ring2{transform-box:fill-box;transform-origin:center;animation:spin 22s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.core-glow{transform-box:fill-box;transform-origin:center;animation:breathe 3.2s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.12);opacity:.55}}
+.fun rect.s-node{transition:stroke .3s}
+.fun.hit rect.s-node{stroke:var(--accent)}
+.fun.hit.gold rect.s-node{stroke:var(--gold)}
+.p{transition:fill .25s}
+.p.lead{fill:var(--particle)}.p.q{fill:var(--accent)}.p.c{fill:var(--gold)}.p.ctx{fill:var(--accent)}
+/* step states */
+[data-step="0"] .flow-ctx{opacity:.9}
+[data-step="0"] .ctx-g .s-node{stroke:var(--accent)}
+[data-step]:not([data-step="0"]) .ctx-g{opacity:.55}
+[data-step]:not([data-step="0"]) .chn{opacity:1}
+[data-step]:not([data-step="0"]) .flow-ch,[data-step]:not([data-step="0"]) .flow-out{opacity:.7}
+[data-step="2"] .qtag,[data-step="3"] .qtag,[data-step="2"] .fb-g,[data-step="3"] .fb-g{opacity:1}
+[data-step="2"] .flow-fb,[data-step="3"] .flow-fb{opacity:.9}
+[data-step="3"] .guard{opacity:1}
+.f-lead{--s:0}.f-q{--s:0}.f-c{--s:0}
+[data-step="1"] .f-lead{--s:.5}
+[data-step="2"] .f-lead{--s:.78}[data-step="2"] .f-q{--s:.36}[data-step="2"] .f-c{--s:.16}
+[data-step="3"] .f-lead{--s:.8}[data-step="3"] .f-q{--s:.58}[data-step="3"] .f-c{--s:.32}
+
+/* ═════════ Results ═════════ */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.stat{display:flex;flex-direction:column;gap:12px;padding:30px;overflow:hidden}
+.stat::after{content:"";position:absolute;left:30px;right:30px;top:0;height:1px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.7}
+.stat-num{display:flex;align-items:baseline;gap:10px;font:650 clamp(52px,5.8vw,82px)/1 var(--display);letter-spacing:-.06em;color:var(--text);font-variant-numeric:tabular-nums}
+.stat-num .pre{font:600 15px/1 var(--font);letter-spacing:0;color:var(--muted)}
+.stat h3{font-size:18px;letter-spacing:-.02em}
+.cmp{display:grid;gap:9px;margin-top:auto;padding-top:18px;border-top:1px solid var(--line)}
+.cmp-row{display:grid;grid-template-columns:96px minmax(0,1fr) 38px;align-items:center;gap:10px;font-size:12px;color:var(--muted)}
+.cmp-row b{text-align:right;font-weight:620;color:var(--text);font-variant-numeric:tabular-nums}
+.bar{height:8px;border-radius:99px;background:var(--track);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--neutral);transform-origin:left;transform:scaleX(var(--w));transition:transform 1.1s var(--ease) .25s}
+.hi .bar i{background:var(--accent)}
+.js .stat:not(.in) .bar i{transform:scaleX(0)}
+.dots{display:grid;grid-template-columns:repeat(20,1fr);gap:4px;margin-top:auto;padding-top:18px;border-top:1px solid var(--line)}
+.dots i{aspect-ratio:1;border-radius:50%;background:var(--track);transition:background-color .4s;transition-delay:calc(var(--k)*9ms + .2s)}
+.dots i.on{background:var(--accent)}
+.js .stat:not(.in) .dots i.on{background:var(--track)}
+.caption{font-size:12px;color:var(--muted)}
+.note{max-width:780px;margin:26px auto 0;text-align:center;font-size:12px;line-height:1.55;color:var(--subtle)}
+
+/* ═════════ Product demo ═════════ */
+.dtabs{position:relative;display:flex;gap:4px;width:max-content;max-width:100%;margin:0 auto 22px;padding:5px;border:1px solid var(--line);border-radius:99px;background:var(--surface);overflow-x:auto;scrollbar-width:none;box-shadow:var(--shadow)}
+.dtabs::-webkit-scrollbar{display:none}
+.dtab{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 17px;border-radius:99px;font-size:14px;font-weight:600;color:var(--muted);white-space:nowrap;transition:color .2s,background-color .25s,transform .12s}
+.dtab:active{transform:scale(.96)}
+.dtab:hover{color:var(--text)}
+.dtab .n{font:600 10.5px/1 var(--mono);opacity:.6}
+.dtab[aria-selected=true]{background:var(--text);color:var(--bg)}
+.dtab .prog{position:absolute;left:16px;right:16px;bottom:5px;height:2px;border-radius:2px;background:var(--accent);transform:scaleX(0);transform-origin:left}
+.dtab.playing .prog{animation:prog 5.6s linear forwards}
+.app{max-width:1100px;margin:0 auto}
+@media(prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){.app{animation:tilt linear both;animation-timeline:view();animation-range:entry 0% cover 32%}@keyframes tilt{from{transform:perspective(1600px) rotateX(9deg) scale(.95);opacity:.35}to{transform:none;opacity:1}}}}
+.app-body{display:grid;grid-template-columns:minmax(0,1fr) 320px;min-height:400px}
+.app-main{padding:28px;min-width:0}
+.app-dec{padding:28px;border-left:1px solid var(--line);background:linear-gradient(180deg,var(--accent-soft),transparent 70%)}
+.ctx{font:600 10.5px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--subtle);margin-bottom:10px}
+.app-dec .ctx{color:var(--accent-text)}
+.work-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
+.work-head h3{font-size:clamp(22px,2.3vw,30px);letter-spacing:-.035em}
+.work-head p{margin-top:8px;font-size:14.5px}
+.status{flex:none;display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:99px;border:1px solid var(--accent-line);background:var(--accent-soft);color:var(--accent-text);font-size:12px;font-weight:620;white-space:nowrap}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:24px 0 16px}
+.metric{min-width:0;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2)}
+.metric span{display:block;font-size:12px;color:var(--muted)}
+.metric strong{display:block;margin-top:2px;font:650 26px/1.3 var(--display);letter-spacing:-.04em;color:var(--text)}
+.metric small{font-size:11.5px;color:var(--accent-text)}
+.viz{padding:16px 18px;border:1px solid var(--line);border-radius:14px}
+.viz header{display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:620;color:var(--text)}
+.viz header span:last-child{font:600 10px/1.8 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--subtle)}
+.vbar{display:grid;grid-template-columns:140px minmax(0,1fr) 42px;align-items:center;gap:12px;margin-top:12px;font-size:12.5px;color:var(--muted)}
+.vbar .bar{height:10px}
+.vbar .bar i{width:var(--w);transform:none;background:var(--accent);transition:width .8s var(--ease)}
+.vbar b{text-align:right;font-weight:620;color:var(--text);font-variant-numeric:tabular-nums}
+.app-dec h3{font-size:22px;line-height:1.25;letter-spacing:-.03em}
+.app-dec p{margin:12px 0 18px;font-size:14px;line-height:1.55}
+.rule{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line);font-size:13px;color:var(--text)}
+.rule .i{width:16px;height:16px;margin-top:2px;color:var(--accent-text)}
+.app-foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.app-foot span{display:inline-flex;align-items:center;gap:8px}
+.showlinks{display:flex;justify-content:center;gap:12px 28px;flex-wrap:wrap;margin-top:24px}
+
+/* ═════════ Platform bento ═════════ */
+.pl-head{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:end;margin-bottom:48px}
+.pl-head .lead{margin-top:0}
+.ticks{list-style:none;margin:18px 0 14px;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.ticks li{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 9px;border:1px solid var(--line);border-radius:99px;background:var(--surface);font-size:13.5px;font-weight:600;color:var(--text)}
+.ticks .i{width:15px;height:15px;color:var(--accent-text)}
+.bento{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:14px;row-gap:34px}
+.node{display:flex;flex-direction:column;gap:4px;padding:22px 24px;border-radius:20px;background:var(--surface);border:1px solid var(--line);transition:transform .3s var(--ease),border-color .3s,box-shadow .3s}
+.node-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.node-top .num{font:600 11px/1 var(--mono);color:var(--subtle)}
+.node h3{font-size:19px;letter-spacing:-.025em}
+.node p{font-size:14px}
+.node .go{position:absolute;right:20px;bottom:20px;width:16px;height:16px;color:var(--subtle);transition:transform .25s var(--ease),color .25s}
+@media(hover:hover){.node:hover{transform:translateY(-4px);border-color:var(--accent-line);box-shadow:var(--shadow)}.node:hover .go{color:var(--accent-text);transform:translate(2px,-2px)}}
+.n-top::after,.n-bot::after{content:"";position:absolute;left:50%;width:1.5px;height:34px;background:linear-gradient(to bottom,var(--accent) 0 50%,transparent 50%) 0 0/1.5px 8px repeat-y;opacity:.6;animation:flowY .9s linear infinite}
+.n-top::after{top:100%}
+.n-bot::after{bottom:100%;animation-direction:reverse}
+@keyframes flowY{to{background-position:0 8px}}
+.core{grid-column:1/-1;position:relative;overflow:hidden;display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;padding:30px 34px;border-radius:24px;border:1px solid var(--accent-line);background:radial-gradient(90% 160% at 0% 50%,rgba(0,196,161,.2),transparent 55%),#0a161e;box-shadow:var(--shadow-lg)}
+.core::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 40%,transparent);mask-image:linear-gradient(90deg,transparent,#000 40%,transparent);pointer-events:none}
+.core-id{position:relative;display:flex;align-items:center;gap:16px}
+.core-mark{width:56px;height:56px;filter:drop-shadow(0 0 22px rgba(0,196,161,.5))}
+.core-id strong{display:block;font:650 26px/1.1 var(--display);letter-spacing:-.04em;color:var(--text)}
+.core-id small{display:block;margin-top:4px;font-size:13px;color:var(--muted)}
+.loop{position:relative;list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px}
+.loop li{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:620;color:var(--muted)}
+.loop li:not(:last-child)::after{content:"→";color:var(--subtle)}
+.loop span{padding:8px 15px;border-radius:99px;border:1px solid var(--line-2);animation:loopHi 6s infinite;animation-delay:calc(var(--k)*1.5s)}
+@keyframes loopHi{0%,22%{background:var(--accent);color:var(--on-accent);border-color:transparent}27%,100%{background:transparent;color:var(--muted);border-color:var(--line-2)}}
+.fb{grid-column:1/-1;position:relative;display:flex;align-items:center;justify-content:center;gap:10px;padding:15px;border:1px dashed var(--accent-line);border-radius:16px;background:var(--accent-soft);color:var(--accent-text);font-size:14px;font-weight:650}
+.fb .i{width:16px;height:16px}
+.fb::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:34px;background-image:linear-gradient(var(--accent-line),var(--accent-line)),linear-gradient(var(--accent-line),var(--accent-line)),linear-gradient(var(--accent-line),var(--accent-line));background-size:1.5px 100%;background-repeat:no-repeat;background-position:calc((100% - 28px)/6) 0,50% 0,calc(100% - (100% - 28px)/6) 0}
+
+/* ═════════ Beyond the click (scenarios) ═════════ */
+.sc{overflow:hidden}
+.sc-tabs{display:flex;gap:4px;padding:0 12px;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.sc-tab{position:relative;padding:18px 16px;font-size:14.5px;font-weight:620;color:var(--muted);white-space:nowrap;transition:color .2s}
+.sc-tab::after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:2px;border-radius:2px;background:var(--accent);transform:scaleX(0);transition:transform .3s var(--ease)}
+.sc-tab:hover{color:var(--text)}
+.sc-tab[aria-selected=true]{color:var(--text)}.sc-tab[aria-selected=true]::after{transform:scaleX(1)}
+.sc-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:44px;padding:36px}
+.sc-body:focus-visible{outline-offset:-4px}
+.sc-tag{font:600 11px/1.3 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--accent-text)}
+.sc-body h3{margin:12px 0;font-size:clamp(24px,2.4vw,32px);letter-spacing:-.035em}
+.sc-body p{font-size:15.5px}
+.next{display:flex;align-items:flex-start;gap:10px;margin-top:22px;padding:14px 16px;border-radius:14px;border:1px solid var(--accent-line);background:var(--accent-soft);color:var(--accent-text);font-size:14.5px;font-weight:620}
+.next .i{width:17px;height:17px;margin-top:2px}
+.key{padding:16px 18px;margin-bottom:14px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2)}
+.key header{display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:620;color:var(--text)}
+.key header span:last-child{font-weight:500;color:var(--muted)}
+.krow{display:grid;grid-template-columns:96px minmax(0,1fr) 76px;align-items:center;gap:12px;margin-top:10px;font-size:13px;color:var(--muted)}
+.krow .bar{height:12px}
+.krow .bar i{width:var(--w);transform:none;transition:width .8s var(--ease)}
+.krow.best .bar i{background:var(--accent)}
+.krow.best>span:first-child{color:var(--text);font-weight:620}
+.krow.best>span:first-child::after{content:" ✓";color:var(--accent-text)}
+.krow b{text-align:right;font-weight:620;color:var(--text);font-variant-numeric:tabular-nums}
+.sc table{width:100%;border-collapse:collapse;font-size:14px}
+.sc th,.sc td{padding:11px 10px;border-bottom:1px solid var(--line);text-align:left}
+.sc thead th{font:600 10.5px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--subtle)}
+.sc td,.sc thead th:not(:first-child){text-align:right}
+.sc tbody th{font-weight:500;color:var(--muted)}
+.sc td{color:var(--text);font-variant-numeric:tabular-nums}
+.sc td.win{color:var(--accent-text);font-weight:700}
+.sc-foot{padding:12px 36px;border-top:1px solid var(--line);font-size:12px;color:var(--subtle)}
+.after-note{margin-top:22px;font-size:15px}
+.after-note .link{margin-left:4px}
+
+/* ═════════ Challenges ═════════ */
+.ch-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.ch{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:32px;transition:transform .3s var(--ease),border-color .3s}
+@media(hover:hover){.ch:hover{transform:translateY(-4px);border-color:var(--accent-line)}}
+.ch .tile{width:46px;height:46px;border-radius:13px;margin-bottom:6px}.ch .tile .i{width:22px;height:22px}
+.ch h3{max-width:440px;font-size:clamp(22px,2.1vw,27px);line-height:1.2}
+.ch p{max-width:460px;font-size:15.5px}
+.ch .link{margin-top:auto;padding-top:8px}
+.ch .link::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.ch small{font-size:12px;color:var(--subtle)}
+
+/* ═════════ Control (always dark) ═════════ */
+.ctl-sec{background:radial-gradient(70% 60% at 90% 0%,rgba(0,196,161,.13),transparent 60%),radial-gradient(50% 50% at 0% 100%,rgba(242,166,35,.06),transparent 60%),#08121a;border-block:1px solid rgba(255,255,255,.06)}
+.ctl{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:center}
+.dec-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.dec{overflow:hidden;padding:24px;border-radius:20px;background:var(--surface);border:1px solid var(--line);transition:transform .3s var(--ease),border-color .3s}
+@media(hover:hover){.dec:hover{transform:translateY(-3px);border-color:var(--line-2)}}
+.dec::after{content:"";position:absolute;left:24px;right:24px;top:0;height:2px;border-radius:0 0 3px 3px;background:var(--c);opacity:.85}
+.dec-top{display:flex;align-items:center;gap:12px}
+.dec .tag{font:600 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
+.dec h3{margin:14px 0 6px;font-size:30px;letter-spacing:-.045em}
+.dec p{font-size:14px;line-height:1.5}
+.bounds{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.2fr) auto;gap:28px;align-items:center;margin-top:52px;padding:26px 30px;border:1px solid var(--line);border-radius:22px;background:color-mix(in srgb,var(--surface) 70%,transparent)}
+.bounds h3{font-size:20px}
+.bounds p{margin-top:5px;font-size:13.5px}
+.bounds ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px 20px}
+.bounds li{display:flex;align-items:center;gap:9px;font-size:14px;color:var(--text)}
+.bounds li .i{width:16px;height:16px;color:var(--accent-text)}
+.bounds .link{white-space:nowrap}
+
+/* ═════════ Testimonial ═════════ */
+.quote{max-width:920px;margin:0 auto;padding:44px 48px;border-style:dashed;border-color:var(--line-2)}
+.qmark{display:block;font:400 96px/.6 Georgia,"Times New Roman",serif;color:var(--accent-text);height:44px}
+.quote blockquote{margin:14px 0 0;font:500 clamp(21px,2.3vw,29px)/1.4 var(--display);letter-spacing:-.02em;color:var(--subtle);font-style:italic}
+.q-attr{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;margin-top:30px;padding-top:22px;border-top:1px solid var(--line)}
+.who{display:flex;align-items:center;gap:14px}
+.avatar{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--surface-3);font:700 14px/1 var(--display);color:var(--text)}
+.who strong{display:block;color:var(--text)}
+.who p{font-size:14px}
+.draft{font:600 10.5px/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--gold-text);border:1px dashed currentColor;padding:7px 11px;border-radius:99px}
+
+/* ═════════ FAQ ═════════ */
+.faq{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:64px}
+.faq-side{position:sticky;top:calc(var(--nav-h) + 32px);align-self:start}
+.faq-side .link{margin-top:18px}
+.price-box{margin-top:28px;padding:22px 24px}
+.price-box strong{display:block;font:620 18px/1.3 var(--display);letter-spacing:-.02em;color:var(--text)}
+.price-box p{margin:4px 0 10px;font-size:14.5px}
+.faq-list details{border-bottom:1px solid var(--line)}
+.faq-list details:first-child{border-top:1px solid var(--line)}
+.faq-list summary{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0;list-style:none;cursor:pointer;font:620 17.5px/1.4 var(--display);letter-spacing:-.015em;color:var(--text)}
+.faq-list summary::-webkit-details-marker{display:none}
+.pm{position:relative;flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--line-2);color:var(--text);transition:background-color .25s,color .25s,border-color .25s}
+.pm::before,.pm::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:1.6px;border-radius:2px;background:currentColor;translate:-50% -50%}
+.pm::after{rotate:90deg;transition:rotate .35s var(--ease)}
+.faq-list details[open] .pm{background:var(--accent);color:var(--on-accent);border-color:transparent}
+.faq-list details[open] .pm::after{rotate:0deg}
+.faq-list summary:hover .pm{border-color:var(--accent-line)}
+.faq-list details p{padding:0 54px 22px 0;font-size:15.5px}
+.faq-list details::details-content{height:0;overflow:clip;transition:height .4s var(--ease),content-visibility .4s allow-discrete}
+.faq-list details[open]::details-content{height:auto}
+
+/* ═════════ Closing CTA ═════════ */
+.close-panel{position:relative;isolation:isolate;overflow:hidden;text-align:center;padding:100px 32px;border-radius:32px;border:1px solid rgba(255,255,255,.1);background:radial-gradient(60% 90% at 50% 0%,rgba(0,196,161,.28),transparent 70%),#08131b}
+.close-panel::before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:48px 48px;-webkit-mask-image:radial-gradient(ellipse 60% 70% at 50% 0%,#000,transparent 75%);mask-image:radial-gradient(ellipse 60% 70% at 50% 0%,#000,transparent 75%)}
+.close-panel h2{max-width:800px;margin:0 auto;font-size:clamp(34px,4.6vw,62px)}
+.close-panel>p{max-width:600px;margin:18px auto 0;font-size:19px}
+.close-panel .actions,.close-panel .trust,.close-panel .eyebrow{justify-content:center}
+
+/* ═════════ Footer ═════════ */
+.footer{position:relative;overflow:hidden;padding:72px 0 0;border-top:1px solid var(--line)}
+.f-grid{display:grid;grid-template-columns:1.5fr repeat(3,1fr);gap:32px}
+.f-brand p{max-width:290px;margin-top:16px;font-size:14.5px}
+.footer h4{margin-bottom:14px;font:600 11px/1.2 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--subtle)}
+.footer .col a{display:block;width:max-content;padding:5px 0;font-size:14.5px;color:var(--muted);transition:color .2s}
+.footer .col a:hover{color:var(--text)}
+.legal{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:56px;padding-top:24px;border-top:1px solid var(--line);font-size:12.5px;color:var(--subtle)}
+.seg{display:inline-flex;gap:2px;padding:3px;border:1px solid var(--line-2);border-radius:99px}
+.seg button{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:99px;font-size:12.5px;font-weight:600;color:var(--muted);transition:background-color .2s,color .2s}
+.seg button .i{width:14px;height:14px}
+.seg button:hover{color:var(--text)}
+.seg button[aria-pressed=true]{background:var(--surface-3);color:var(--text)}
+.f-giant{margin-top:28px;text-align:center;font:750 clamp(90px,21vw,300px)/.78 var(--display);letter-spacing:-.075em;background:linear-gradient(180deg,var(--line-2),transparent 88%);-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none;pointer-events:none}
+
+/* Mobile sticky CTA */
+.m-cta{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:25;display:none;gap:8px;padding:8px;border-radius:99px;border:1px solid var(--line-2);background:var(--nav-bg);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:var(--shadow-lg);transform:translateY(150%);transition:transform .4s var(--ease)}
+.m-cta.show{transform:none}
+.m-cta .btn{flex:1;min-height:44px;padding:0 14px;font-size:14px}
+
+/* View-transition theme reveal */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+
+/* ═════════ Responsive ═════════ */
+@media(max-width:1100px){.hero-in{gap:40px}.app-body{grid-template-columns:minmax(0,1fr) 280px}.faq{gap:44px}.how-grid{gap:22px}}
+@media(max-width:960px){
+.nav-links,.nav-login{display:none}.menu-btn{display:grid}
+.hero{padding:52px 0 72px}.hero-in{grid-template-columns:1fr;gap:48px}.hero-copy{max-width:720px}.hero-visual{max-width:640px;width:100%}
+.how-grid{grid-template-columns:1fr}.how-stage{order:-1}
+.pl-head{grid-template-columns:1fr;gap:10px}
+.ctl{grid-template-columns:1fr;gap:36px}
+.bounds{grid-template-columns:1fr 1fr}.bounds .link{grid-column:1/-1}
+.faq{grid-template-columns:1fr}.faq-side{position:static}
+.sc-body{grid-template-columns:1fr;gap:28px}
+.f-grid{grid-template-columns:repeat(3,1fr)}.f-brand{grid-column:1/-1}
+.core{grid-template-columns:1fr;gap:20px}.loop{justify-content:flex-start}}
+@media(max-width:760px){
+.wrap{padding:0 20px}.mega-in{padding:0 20px}
+.section{padding:84px 0}.head{margin-bottom:36px}
+.stats{grid-template-columns:1fr}
+.app-body{grid-template-columns:1fr}.app-dec{border-left:0;border-top:1px solid var(--line)}.app-main,.app-dec{padding:22px}
+.bento{grid-template-columns:1fr;row-gap:10px}
+.n-top::after,.n-bot::after,.fb::before{display:none}
+.node{display:grid;grid-template-columns:42px minmax(0,1fr);column-gap:14px;align-items:center;padding:16px 18px}
+.node-top{grid-row:span 2;margin:0}.node-top .num{display:none}.node .go{display:none}
+.node .tile{width:42px;height:42px}
+.core{padding:24px;margin-block:6px}
+.ch-grid{grid-template-columns:1fr}.ch{padding:26px}
+.sc-body{padding:24px}.sc-foot{padding:12px 24px}
+.strip .wrap{justify-content:center}.strip-group{justify-content:center}
+.quote{padding:32px 26px}}
+@media(max-width:560px){
+.announce .hide-sm{display:none}.announce{font-size:13px}
+.hero-title{font-size:clamp(33px,9.6vw,46px)}
+.actions .btn{flex:1 1 auto}
+.con-kpis{gap:6px;padding:10px}.con-kpis>div{padding:9px 10px}.con-kpis strong{font-size:18px}
+.ev{padding:11px 10px;gap:10px;grid-template-columns:30px minmax(0,1fr)}.ev-ico{width:30px;height:30px}
+.win-bar .wdots{display:none}
+.metrics{gap:6px}.metric{padding:10px 11px}.metric strong{font-size:19px}.metric span,.metric small{font-size:10.5px}
+.vbar{grid-template-columns:104px minmax(0,1fr) 34px;gap:8px;font-size:11.5px}
+.hstep{grid-template-columns:36px minmax(0,1fr);gap:12px;padding:15px 16px}.hn{width:36px;height:36px}.ht b{font-size:16.5px}
+.bounds{grid-template-columns:1fr;padding:22px}
+.dec{padding:20px}.dec h3{font-size:26px}
+.f-grid{grid-template-columns:1fr 1fr}
+.close-panel{padding:68px 20px;border-radius:24px}.close-panel>p{font-size:17px}
+.m-cta{display:flex}
+.sc th,.sc td{padding:10px 6px;font-size:13px}
+.krow{grid-template-columns:84px minmax(0,1fr) 66px;gap:8px}
+.stat{padding:24px}}
+@media(max-width:420px){.nav-cta{display:none}.dec-grid{grid-template-columns:1fr}.ev-state{display:none}.bounds ul{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important;transition-delay:0s!important}}
+@media(forced-colors:active){.rot-word,.grad,.f-giant{color:CanvasText;background:none}}
+</style>
+</head>
+<body>
+<!-- Icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs><linearGradient id="mk" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2ee0c0"/><stop offset="1" stop-color="#007c69"/></linearGradient></defs>
+<symbol id="logo" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="url(#mk)"/><path d="M10 11h12L10 21h12" fill="none" stroke="#04231d" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="i-arrow-ur" viewBox="0 0 24 24"><path d="M7 17 17 7M8.5 7H17v8.5"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m4.5 12.5 4.5 4.5L19.5 6.5"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><rect x="6.5" y="5" width="3.6" height="14" rx="1" fill="currentColor" stroke="none"/><rect x="13.9" y="5" width="3.6" height="14" rx="1" fill="currentColor" stroke="none"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></symbol>
+<symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></symbol>
+<symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".9" fill="currentColor"/></symbol>
+<symbol id="i-spark" viewBox="0 0 24 24"><path d="M11 3l1.8 5.2L18 10l-5.2 1.8L11 17l-1.8-5.2L4 10l5.2-1.8z"/><path d="M18.5 14.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></symbol>
+<symbol id="i-coins" viewBox="0 0 24 24"><ellipse cx="12" cy="6.5" rx="7.5" ry="3"/><path d="M4.5 6.5V12c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V6.5M4.5 12v5.5c0 1.7 3.4 3 7.5 3s7.5-1.3 7.5-3V12"/></symbol>
+<symbol id="i-layout" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M9.5 9v11"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16M7 16.5v-5M12 16.5V6.5M17 16.5v-8"/></symbol>
+<symbol id="i-loop" viewBox="0 0 24 24"><path d="M20 11.5A8 8 0 0 0 5.6 7M4 4v3.5h3.5M4 12.5A8 8 0 0 0 18.4 17M20 20v-3.5h-3.5"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+<symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3 21 8l-9 5-9-5z"/><path d="m3 12.5 9 5 9-5"/><path d="m3 17 9 5 9-5"/></symbol>
+<symbol id="i-filter" viewBox="0 0 24 24"><path d="M3.5 5h17l-6.5 7.6V19l-4 2v-8.4z"/></symbol>
+<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.5 4.5 13.5H12l-1 8 8.5-11H12z"/></symbol>
+<symbol id="i-ask" viewBox="0 0 24 24"><path d="M20.5 12a8.5 8.5 0 0 1-12.3 7.6L3.5 20.5l1-4.4A8.5 8.5 0 1 1 20.5 12z"/><path d="M9.8 9.6a2.3 2.3 0 1 1 3.2 2.1c-.6.3-1 .8-1 1.5v.3M12 16.3v.1"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 19.5 6v5.5c0 4.5-3.2 8.3-7.5 9.5-4.3-1.2-7.5-5-7.5-9.5V6z"/><path d="m8.8 12.2 2.2 2.2 4.3-4.6"/></symbol>
+<symbol id="i-rocket" viewBox="0 0 24 24"><path d="M5 15c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9-.8-.8-2.1-.8-2.9-.1z"/><path d="M12 15l-3-3a22 22 0 0 1 2-4 12.9 12.9 0 0 1 11-6c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/></symbol>
+<symbol id="i-funnel" viewBox="0 0 24 24"><path d="M3 4h18l-7 9v6l-4 2v-8z"/></symbol>
+</svg>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ═════════ ANNOUNCEMENT ═════════ -->
+<div class="announce" role="region" aria-label="Announcement">
+  <div class="wrap">
+    <a href="https://zephraai.com/?signup=1"><span class="badge">Free</span><span>Ad account assessment<span class="hide-sm"> — find wasted spend in 10–15 min · No campaign changes</span></span><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </div>
+  <button class="x" id="annClose" type="button" aria-label="Dismiss announcement"><svg class="i" aria-hidden="true"><use href="#i-close"/></svg></button>
+</div>
+
+<!-- ═════════ NAV ═════════ -->
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="wordmark" href="#top" aria-label="Zephra AI home"><svg class="mark" aria-hidden="true"><use href="#logo"/></svg>zephra<em>AI</em></a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <div class="dd" id="dd">
+        <button id="platformBtn" type="button" aria-expanded="false" aria-controls="mega">Platform <svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></button>
+        <div class="mega" id="mega">
+          <div class="mega-in">
+            <div class="mega-card">
+              <div>
+                <div class="mega-head"><span class="mlabel">Connected by intelligence</span><a class="link" href="#platform">Platform overview <svg class="i fwd" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+                <div class="mega-grid">
+                  <a class="mega-item" href="#product-demo" data-stage="0"><span class="tile"><svg class="i" aria-hidden="true"><use href="#i-target"/></svg></span><span><b>Strategy &amp; audiences</b><small>Know who to reach</small></span></a>
+                  <a class="mega-item" href="#product-demo" data-stage="1"><span class="tile"><svg class="i" aria-hidden="true"><use href="#i-spark"/></svg></span><span><b>Messaging &amp; creative</b><small>Make every ad relevant</small></span></a>
+                  <a class="mega-item" href="#product-demo" data-stage="3"><span class="tile"><svg class="i" aria-hidden="true"><use href="#i-coins"/></svg></span><span><b>Campaigns &amp; budgets</b><small>Make investment count</small></span></a>
+                  <a class="mega-item" href="#product-demo" data-stage="2"><span class="tile"><svg class="i" aria-hidden="true"><use href="#i-layout"/></svg></span><span><b>Landing pages</b><small>Turn interest into action</small></span></a>
+                  <a class="mega-item" href="#product-demo" data-stage="4"><span class="tile"><svg class="i" aria-hidden="true"><use href="#i-chart"/></svg></span><span><b>Tracking &amp; analytics</b><small>Measure what matters</small></span></a>
+                  <a class="mega-item" href="#product-demo" data-stage="5"><span class="tile"><svg class="i" aria-hidden="true"><use href="#i-loop"/></svg></span><span><b>Optimisation</b><small>Improve what works</small></span></a>
+                </div>
+              </div>
+              <a class="mega-feature" href="#product-demo">
+                <span class="mlabel">Interactive concept · sample data</span>
+                <b>See Zephra in action</b>
+                <span>Strategy → execution → learning, in one example workflow.</span>
+                <span class="mf-bars" aria-hidden="true"><i style="--w:72%"></i><i style="--w:46%"></i><i style="--w:30%"></i></span>
+                <span class="link">Open the product preview <svg class="i fwd" aria-hidden="true"><use href="#i-arrow"/></svg></span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <a href="#how">How it works</a>
+      <a href="https://zephraai.com/industries">Who it's for</a>
+      <a href="https://zephraai.com/pricing">Pricing</a>
+    </nav>
+    <div class="nav-right">
+      <button class="icon-btn theme-btn" id="themeBtn" type="button" aria-label="Switch to light theme" title="Switch to light theme"><svg class="i i-sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="i i-moon" aria-hidden="true"><use href="#i-moon"/></svg></button>
+      <a class="nav-login" href="https://zephraai.com/?signup=1&amp;tab=signin">Log in</a>
+      <a class="btn btn-primary btn-sm nav-cta" href="https://zephraai.com/demo">Book a demo <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="drawer" aria-label="Open menu"><span class="burger" aria-hidden="true"><i></i><i></i></span></button>
+    </div>
+  </div>
+  <i class="progress" aria-hidden="true"></i>
+</header>
+
+<!-- Mobile drawer -->
+<div class="drawer" id="drawer" inert>
+  <div class="wrap drawer-in">
+    <details class="d-group">
+      <summary>Platform <svg class="i" aria-hidden="true"><use href="#i-chev"/></svg></summary>
+      <div class="d-sub">
+        <a href="#product-demo" data-stage="0"><span class="tile"><svg class="i" aria-hidden="true"><use href="#i-target"/></svg></span>Strategy &amp; audiences</a>
+        <a href="#product-demo" data-stage="1"><span class="tile"><svg class="i" aria-hidden="true"><use href="#i-spark"/></svg></span>Messaging &amp; creative</a>
+        <a href="#product-demo" data-stage="3"><span class="tile"><svg class="i" aria-hidden="true"><use href="#i-coins"/></svg></span>Campaigns &amp; budgets</a>
+        <a href="#product-demo" data-stage="2"><span class="tile"><svg class="i" aria-hidden="true"><use href="#i-layout"/></svg></span>Landing pages</a>
+        <a href="#product-demo" data-stage="4"><span class="tile"><svg class="i" aria-hidden="true"><use href="#i-chart"/></svg></span>Tracking &amp; analytics</a>
+        <a href="#product-demo" data-stage="5"><span class="tile"><svg class="i" aria-hidden="true"><use href="#i-loop"/></svg></span>Optimisation</a>
+        <a href="#platform"><span class="tile"><svg class="i" aria-hidden="true"><use href="#i-layers"/></svg></span>Platform overview</a>
+      </div>
+    </details>
+    <a href="#how">How it works <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    <a href="https://zephraai.com/industries">Who it's for <svg class="i" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+    <a href="https://zephraai.com/pricing">Pricing <svg class="i" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+    <a href="https://zephraai.com/?signup=1&amp;tab=signin">Log in <svg class="i" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+    <div class="drawer-cta">
+      <a class="btn btn-primary" href="https://zephraai.com/demo">Book a demo <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn-ghost" href="https://zephraai.com/?signup=1">Run a free assessment</a>
+    </div>
+    <div class="drawer-theme"><span class="mlabel">Theme</span>
+      <div class="seg" role="group" aria-label="Colour theme"><button type="button" data-theme-set="system" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-monitor"/></svg>Auto</button><button type="button" data-theme-set="light" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-sun"/></svg>Light</button><button type="button" data-theme-set="dark" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-moon"/></svg>Dark</button></div>
+    </div>
+  </div>
+</div>
+
+<main id="main" tabindex="-1">
+<!-- ═════════ HERO ═════════ -->
+<section class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i></div>
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <div class="pill" style="--i:0"><span class="pulse" aria-hidden="true"></span>Your AI marketing platform</div>
+      <h1 class="hero-title" style="--i:1" aria-label="Zephra — the AI marketing platform that drives better marketing ROI.">
+        <span class="rot-prefix" aria-hidden="true">Zephra — the AI marketing platform that</span>
+        <span class="rot-slot" aria-hidden="true">
+          <span class="rot-word on">drives better marketing ROI.</span>
+          <span class="rot-word">runs your campaigns end to end.</span>
+          <span class="rot-word">optimises for leads that convert.</span>
+          <span class="rot-word">reduces wasted ad spend.</span>
+          <span class="rot-word">understands your business.</span>
+          <span class="rot-word">optimises your campaigns 24/7.</span>
+        </span>
+      </h1>
+      <div class="rot-ctl" style="--i:2">
+        <div class="rot-dots" role="group" aria-label="Choose a headline benefit">
+          <button class="rot-dot" type="button" aria-pressed="true" aria-label="drives better marketing ROI"></button>
+          <button class="rot-dot" type="button" aria-pressed="false" aria-label="runs your campaigns end to end"></button>
+          <button class="rot-dot" type="button" aria-pressed="false" aria-label="optimises for leads that convert"></button>
+          <button class="rot-dot" type="button" aria-pressed="false" aria-label="reduces wasted ad spend"></button>
+          <button class="rot-dot" type="button" aria-pressed="false" aria-label="understands your business"></button>
+          <button class="rot-dot" type="button" aria-pressed="false" aria-label="optimises your campaigns 24/7"></button>
+        </div>
+        <button class="icon-btn sm" id="rotToggle" type="button" aria-label="Pause headline rotation" title="Pause headline rotation"><svg class="i" aria-hidden="true"><use href="#i-pause"/></svg></button>
+        <span class="rot-count" id="rotCount" aria-hidden="true">01 / 06</span>
+      </div>
+      <p class="hero-intro" style="--i:3">Zephra connects lead quality and sales outcomes to your campaigns and orchestrates what changes next — so your marketing works better attracting more customers, not just more leads.</p>
+      <div class="actions" style="--i:4">
+        <a class="btn btn-primary" href="https://zephraai.com/demo">Book a demo <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-ghost" href="#how">See Zephra in action <svg class="i" aria-hidden="true"><use href="#i-play"/></svg></a>
+      </div>
+      <p class="trust" style="--i:5"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Working for your business 24/7. You stay in control.</p>
+    </div>
+
+    <div class="hero-visual">
+      <div class="win console" id="console" role="group" aria-label="Illustrative Zephra decision feed using sample data">
+        <div class="win-bar"><span class="wdots" aria-hidden="true"><i></i><i></i><i></i></span><strong>zephra / Decision feed</strong><span class="win-tag"><span class="pulse" aria-hidden="true"></span>Illustrative · sample data</span><button class="icon-btn sm" id="feedToggle" type="button" aria-label="Pause decision feed" title="Pause decision feed"><svg class="i" aria-hidden="true"><use href="#i-pause"/></svg></button></div>
+        <div class="con-kpis">
+          <div><span>Spend cap</span><strong>₹60k</strong><small>Unchanged</small></div>
+          <div><span>Test shift</span><strong>₹6k</strong><small>Proposed</small></div>
+          <div><span>Review</span><strong>30d</strong><small>Example window</small></div>
+        </div>
+        <ol class="feed" id="feed">
+          <li class="ev on" style="--c:var(--accent-text);--cs:var(--accent-soft)">
+            <span class="ev-ico" aria-hidden="true"><svg class="i"><use href="#i-bolt"/></svg></span>
+            <div><div class="ev-top"><span class="ev-tag">Act</span><span class="ev-state">Done</span></div><b>Kept total spend within the ₹60k cap</b><p>Authorised · evidence and permissions allow</p></div>
+            <i class="ev-prog" aria-hidden="true"></i>
+          </li>
+          <li class="ev" style="--c:var(--gold-text);--cs:var(--gold-soft)">
+            <span class="ev-ico" aria-hidden="true"><svg class="i"><use href="#i-ask"/></svg></span>
+            <div><div class="ev-top"><span class="ev-tag">Ask</span><span class="ev-state">Needs approval</span></div><b>Shift a ₹6k test budget toward LinkedIn Ads</b><p>Sample cost / opportunity: ₹5,000 on LinkedIn vs ₹10,000 on Google</p>
+              <div class="ev-actions"><button class="mini primary" id="approveBtn" type="button">Approve</button><a class="mini" href="#intelligence" data-sc="1">Review evidence</a></div></div>
+            <i class="ev-prog" aria-hidden="true"></i>
+          </li>
+          <li class="ev" style="--c:var(--blue-text);--cs:var(--blue-soft)">
+            <span class="ev-ico" aria-hidden="true"><svg class="i"><use href="#i-search"/></svg></span>
+            <div><div class="ev-top"><span class="ev-tag">Investigate</span><span class="ev-state">Checking</span></div><b>Audience A: 120 enquiries, only 6 attended viewings</b><p>Checking lead quality before recommending a change</p></div>
+            <i class="ev-prog" aria-hidden="true"></i>
+          </li>
+          <li class="ev" style="--c:var(--muted);--cs:var(--surface-3)">
+            <span class="ev-ico" aria-hidden="true"><svg class="i"><use href="#i-clock"/></svg></span>
+            <div><div class="ev-top"><span class="ev-tag">Wait</span><span class="ev-state">Monitoring</span></div><b>Landing page variant B: early data only</b><p>Gathering more feedback before drawing conclusions</p></div>
+            <i class="ev-prog" aria-hidden="true"></i>
+          </li>
+        </ol>
+        <div class="con-foot"><svg class="i" aria-hidden="true"><use href="#i-up"/></svg>Informed by lead quality · CRM signals · Sales outcomes</div>
+        <p class="sr-only" aria-live="polite" id="feedLive"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ CLIENTS + PLATFORMS ═════════ -->
+<!-- Replace text treatments with approved customer logos before publishing. Client names supplied by Zephra. -->
+<section class="strip" id="clients" aria-label="Clients and supported ad platforms">
+  <div class="wrap">
+    <div class="strip-group"><span class="mlabel">Our clients</span><span class="client">Klüber Lubrication</span><span class="vsep" aria-hidden="true"></span><span class="client">OKS</span></div>
+    <div class="strip-group"><span class="mlabel">Works across</span><span class="chip"><span class="glyph g-google" aria-hidden="true">G</span>Google Ads</span><span class="chip"><span class="glyph g-meta" aria-hidden="true">∞</span>Meta Ads</span><span class="chip"><span class="glyph g-li" aria-hidden="true">in</span>LinkedIn Ads</span></div>
+  </div>
+</section>
+
+<!-- ═════════ HOW IT WORKS — ANIMATED EXPLAINER ═════════ -->
+<section class="section cv" id="how" aria-labelledby="how-title">
+  <div class="wrap">
+    <div class="head center reveal"><div class="eyebrow">How Zephra works</div><h2 id="how-title">From ad click to customer. <span class="dim">One connected loop.</span></h2><p class="lead">Zephra creates, runs and optimises campaigns across Google, Meta and LinkedIn — and learns from lead quality and sales outcomes, not just clicks.</p></div>
+    <div class="how-grid reveal">
+      <ol class="how-steps" id="howSteps" role="tablist" aria-label="How Zephra works, step by step">
+        <li role="presentation"><button class="hstep" id="hs0" role="tab" type="button" aria-selected="true" aria-controls="howStage"><span class="hn" aria-hidden="true"><svg class="i"><use href="#i-target"/></svg></span><span class="ht"><span class="mlabel">Step 01 · Understand</span><b>It learns your business</b><span class="hd"><span><span>Share your goals, customers and budget. Zephra plans audiences, channel mix and messaging before creating anything.</span></span></span></span><i class="hp" aria-hidden="true"></i></button></li>
+        <li role="presentation"><button class="hstep" id="hs1" role="tab" type="button" aria-selected="false" aria-controls="howStage" tabindex="-1"><span class="hn" aria-hidden="true"><svg class="i"><use href="#i-rocket"/></svg></span><span class="ht"><span class="mlabel">Step 02 · Act</span><b>It creates and launches</b><span class="hd"><span><span>Ads, creative and landing pages go live across Google, Meta and LinkedIn — within the boundaries you set.</span></span></span></span><i class="hp" aria-hidden="true"></i></button></li>
+        <li role="presentation"><button class="hstep" id="hs2" role="tab" type="button" aria-selected="false" aria-controls="howStage" tabindex="-1"><span class="hn" aria-hidden="true"><svg class="i"><use href="#i-funnel"/></svg></span><span class="ht"><span class="mlabel">Step 03 · Learn</span><b>It learns from your sales</b><span class="hd"><span><span>Lead quality, CRM signals and sales feedback show which enquiries actually become business — not just which ones were cheap.</span></span></span></span><i class="hp" aria-hidden="true"></i></button></li>
+        <li role="presentation"><button class="hstep" id="hs3" role="tab" type="button" aria-selected="false" aria-controls="howStage" tabindex="-1"><span class="hn" aria-hidden="true"><svg class="i"><use href="#i-loop"/></svg></span><span class="ht"><span class="mlabel">Step 04 · Optimise</span><b>It improves the next decision, 24/7</b><span class="hd"><span><span>Budget and effort shift toward what produces customers — within your spend cap, with approval for significant changes.</span></span></span></span><i class="hp" aria-hidden="true"></i></button></li>
+      </ol>
+
+      <div class="win how-stage" id="howStage" role="tabpanel" aria-labelledby="hs0" data-step="0">
+        <div class="win-bar"><span class="wdots" aria-hidden="true"><i></i><i></i><i></i></span><strong>zephra <span class="crumb">/ How it works</span></strong><span class="win-tag"><span class="pulse" aria-hidden="true"></span>Illustrative animation</span><button class="icon-btn sm" id="howPlay" type="button" aria-label="Pause animation" title="Pause animation"><svg class="i" aria-hidden="true"><use href="#i-pause"/></svg></button></div>
+        <svg class="scene" id="scene" viewBox="0 0 640 400" role="img" aria-label="Illustration: campaigns on Google, Meta and LinkedIn send leads through Zephra into a funnel of leads, qualified leads and customers. Sales feedback flows back to Zephra, which shifts budget toward the channel producing customers.">
+          <defs>
+            <radialGradient id="coreGlow"><stop offset="0" stop-color="#00c4a1" stop-opacity=".55"/><stop offset="1" stop-color="#00c4a1" stop-opacity="0"/></radialGradient>
+          </defs>
+          <!-- base lines -->
+          <path class="s-line" d="M320 62V144"/>
+          <path class="s-line" d="M168 90C216 90 216 200 264 200"/><path class="s-line" d="M168 200H264"/><path class="s-line" d="M168 310C216 310 216 200 264 200"/>
+          <path class="s-line" d="M376 200C414 200 414 110 452 110"/><path class="s-line" d="M376 200H452"/><path class="s-line" d="M376 200C414 200 414 290 452 290"/>
+          <!-- animated flows -->
+          <path class="s-flow flow-ctx" d="M320 62V144"/>
+          <path class="s-flow flow-ch" d="M168 90C216 90 216 200 264 200"/><path class="s-flow flow-ch" d="M168 200H264"/><path class="s-flow flow-ch" d="M168 310C216 310 216 200 264 200"/>
+          <path class="s-flow flow-out" d="M376 200C414 200 414 110 452 110"/><path class="s-flow flow-out" d="M376 200H452"/><path class="s-flow flow-out" d="M376 200C414 200 414 290 452 290"/>
+          <g class="fb-g"><path class="s-line" d="M540 318C540 386 320 386 320 256" stroke-dasharray="2 5"/><path class="s-flow gold flow-fb" d="M540 318C540 386 320 386 320 256"/><text class="s-mono" x="436" y="392" text-anchor="middle">SALES FEEDBACK</text></g>
+
+          <!-- business context -->
+          <g class="ctx-g"><rect class="s-node" x="212" y="26" width="216" height="36" rx="18"/><text class="s-small" x="320" y="48" text-anchor="middle" style="fill:var(--text);font-weight:600">Goals · Customers · Budget</text></g>
+
+          <!-- channels -->
+          <g class="chn" id="ch0"><rect class="s-node" x="24" y="58" width="144" height="64" rx="14"/><text class="s-title" x="40" y="84">Google Ads</text><text class="s-small s-pct" x="152" y="84" text-anchor="end">60%</text><rect class="s-track" x="40" y="96" width="112" height="6" rx="3"/><rect class="s-fill neutral" x="40" y="96" width="112" height="6" rx="3" style="--s:.6"/><text class="qtag s-mono" x="40" y="138" style="fill:var(--accent-text)">MIXED QUALITY</text></g>
+          <g class="chn" id="ch1"><rect class="s-node" x="24" y="168" width="144" height="64" rx="14"/><text class="s-title" x="40" y="194">Meta Ads</text><text class="s-small s-pct" x="152" y="194" text-anchor="end">13%</text><rect class="s-track" x="40" y="206" width="112" height="6" rx="3"/><rect class="s-fill neutral" x="40" y="206" width="112" height="6" rx="3" style="--s:.13"/><text class="qtag s-mono" x="40" y="248" style="fill:var(--muted)">MOSTLY UNQUALIFIED</text></g>
+          <g class="chn" id="ch2"><rect class="s-node" x="24" y="278" width="144" height="64" rx="14"/><text class="s-title" x="40" y="304">LinkedIn Ads</text><text class="s-small s-pct" x="152" y="304" text-anchor="end">27%</text><rect class="s-track" x="40" y="316" width="112" height="6" rx="3"/><rect class="s-fill" x="40" y="316" width="112" height="6" rx="3" style="--s:.27"/><text class="qtag s-mono" x="40" y="358" style="fill:var(--accent-text)">HIGH QUALITY ✓</text></g>
+
+          <!-- core -->
+          <g class="core-g">
+            <circle class="core-glow" cx="320" cy="200" r="86" fill="url(#coreGlow)"/>
+            <circle class="ring" cx="320" cy="200" r="70" fill="none" stroke="#00c4a1" stroke-opacity=".45" stroke-width="1.2" stroke-dasharray="3 9"/>
+            <circle class="ring2" cx="320" cy="200" r="62" fill="none" stroke="#00c4a1" stroke-opacity=".25" stroke-width="1" stroke-dasharray="40 14"/>
+            <circle cx="320" cy="200" r="56" fill="#0a161e" stroke="#00c4a1" stroke-opacity=".6"/>
+            <use href="#logo" x="302" y="166" width="36" height="36"/>
+            <text x="320" y="222" text-anchor="middle" style="fill:#eef4f6;font-size:13px;font-weight:700;letter-spacing:-.02em">Zephra AI</text>
+            <text x="320" y="236" text-anchor="middle" style="fill:#8fa5b1;font:600 7.5px var(--mono);letter-spacing:.1em">DECIDE · ACT · LEARN</text>
+          </g>
+
+          <!-- funnel -->
+          <g class="fun" id="fun0"><rect class="s-node" x="452" y="82" width="164" height="56" rx="14"/><text class="s-title" x="468" y="106">Leads</text><rect class="s-track" x="468" y="118" width="132" height="6" rx="3"/><rect class="s-fill neutral f-lead" x="468" y="118" width="132" height="6" rx="3"/></g>
+          <g class="fun" id="fun1"><rect class="s-node" x="452" y="172" width="164" height="56" rx="14"/><text class="s-title" x="468" y="196">Qualified leads</text><rect class="s-track" x="468" y="208" width="132" height="6" rx="3"/><rect class="s-fill f-q" x="468" y="208" width="132" height="6" rx="3"/></g>
+          <g class="fun gold" id="fun2"><rect class="s-node" x="452" y="262" width="164" height="56" rx="14"/><text class="s-title" x="468" y="286">Customers</text><rect class="s-track" x="468" y="298" width="132" height="6" rx="3"/><rect class="s-fill gold f-c" x="468" y="298" width="132" height="6" rx="3"/></g>
+
+          <!-- guardrail -->
+          <g class="guard"><rect x="188" y="352" width="104" height="26" rx="13" fill="var(--accent-soft)" stroke="var(--accent-line)"/><text x="240" y="369" text-anchor="middle" style="fill:var(--accent-text);font-size:10px;font-weight:700">✓ Within spend cap</text></g>
+
+          <g id="particles"></g>
+        </svg>
+        <p class="sc-cap" aria-live="polite"><span class="tile" aria-hidden="true"><svg class="i"><use href="#i-spark"/></svg></span><span id="howCap">Zephra starts with your business context — goals, customers and budget.</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ RESULTS ═════════ -->
+<section class="section alt cv" id="results" aria-labelledby="results-title">
+  <div class="wrap">
+    <div class="head center reveal"><div class="eyebrow">Real marketing results</div><h2 id="results-title">Better marketing. <span class="dim">Measurable impact.</span></h2></div>
+    <!-- Verify original results, baselines, and permissions before publication. These are selected results, not a customer-wide average. -->
+    <div class="stats">
+      <article class="card stat spot reveal">
+        <div class="stat-num"><span class="count" data-pre="+" data-to="60" data-suf="%">+60%</span></div>
+        <h3>Qualified high-value leads</h3>
+        <div class="cmp" role="img" aria-label="Qualified high-value leads, indexed: baseline 1.0 times, after 30 days 1.6 times">
+          <div class="cmp-row"><span>Baseline</span><span class="bar"><i style="--w:.625"></i></span><b>1.0×</b></div>
+          <div class="cmp-row hi"><span>After 30 days</span><span class="bar"><i style="--w:1"></i></span><b>1.6×</b></div>
+        </div>
+      </article>
+      <article class="card stat spot reveal" style="--d:1">
+        <div class="stat-num"><span class="pre">Up to</span><span class="count" data-to="30" data-suf="%">30%</span></div>
+        <h3>Lower cost per opportunity</h3>
+        <div class="cmp" role="img" aria-label="Cost per opportunity, indexed: before 1.0 times, with Zephra as low as 0.7 times">
+          <div class="cmp-row"><span>Before</span><span class="bar"><i style="--w:1"></i></span><b>1.0×</b></div>
+          <div class="cmp-row hi"><span>With Zephra</span><span class="bar"><i style="--w:.7"></i></span><b>0.7×</b></div>
+        </div>
+      </article>
+      <article class="card stat spot reveal" style="--d:2">
+        <div class="stat-num"><span class="count" data-to="70" data-suf="%">70%</span></div>
+        <h3>Relevant leads generated</h3>
+        <div class="dots" data-dots="70" role="img" aria-label="70 of the first 100 leads were relevant"></div>
+        <p class="caption">70 of the first 100 leads · within 25 days</p>
+      </article>
+    </div>
+    <p class="note">Selected reported campaign results. +60% measured over 30 days; 70% relevance among the first 100 leads within 25 days. Individual outcomes vary.</p>
+  </div>
+</section>
+
+<!-- ═════════ PRODUCT DEMO ═════════ -->
+<section class="section cv" id="product-demo" aria-labelledby="demo-title">
+  <div class="wrap">
+    <div class="head center reveal"><div class="eyebrow">See Zephra in action</div><h2 id="demo-title">From business goal <span class="dim">to the next decision.</span></h2><p class="lead">Walk through an example workflow — strategy, creative, landing page, launch, tracking and optimisation — with Zephra's next move at every step.</p></div>
+    <div class="reveal" id="demoBox">
+      <div class="dtabs" id="dtabs" role="tablist" aria-label="Example campaign workflow">
+        <button class="dtab" id="dtab0" role="tab" type="button" aria-selected="true" aria-controls="demoPanel" data-label="Strategy"><span class="n">01</span>Strategy<i class="prog" aria-hidden="true"></i></button>
+        <button class="dtab" id="dtab1" role="tab" type="button" aria-selected="false" aria-controls="demoPanel" tabindex="-1" data-label="Creative"><span class="n">02</span>Creative<i class="prog" aria-hidden="true"></i></button>
+        <button class="dtab" id="dtab2" role="tab" type="button" aria-selected="false" aria-controls="demoPanel" tabindex="-1" data-label="Landing page"><span class="n">03</span>Landing page<i class="prog" aria-hidden="true"></i></button>
+        <button class="dtab" id="dtab3" role="tab" type="button" aria-selected="false" aria-controls="demoPanel" tabindex="-1" data-label="Launch"><span class="n">04</span>Launch<i class="prog" aria-hidden="true"></i></button>
+        <button class="dtab" id="dtab4" role="tab" type="button" aria-selected="false" aria-controls="demoPanel" tabindex="-1" data-label="Tracking"><span class="n">05</span>Tracking<i class="prog" aria-hidden="true"></i></button>
+        <button class="dtab" id="dtab5" role="tab" type="button" aria-selected="false" aria-controls="demoPanel" tabindex="-1" data-label="Optimise"><span class="n">06</span>Optimise<i class="prog" aria-hidden="true"></i></button>
+      </div>
+      <div class="win app">
+        <div class="win-bar"><span class="wdots" aria-hidden="true"><i></i><i></i><i></i></span><strong>zephra / Growth workspace <span class="crumb">/ <span id="appCrumb">Strategy</span></span></strong><span class="win-tag">Interactive concept · sample data</span><button class="icon-btn sm" id="demoPlay" type="button" aria-label="Pause autoplay" title="Pause autoplay"><svg class="i" aria-hidden="true"><use href="#i-pause"/></svg></button></div>
+        <div class="app-body" id="demoPanel" role="tabpanel" aria-labelledby="dtab0">
+          <div class="app-main" id="appMain">
+            <div class="work-head">
+              <div><div class="ctx">Illustrative campaign · Industrial services</div><h3 id="workTitle">Start with the business goal.</h3><p id="workDesc">Generate relevant enquiries from operations and procurement teams.</p></div>
+              <span class="status"><span class="pulse" aria-hidden="true"></span><span id="workStatus">Planning</span></span>
+            </div>
+            <div class="metrics" id="metrics">
+              <div class="metric"><span>Monthly budget</span><strong>₹60k</strong><small>Defined limit</small></div>
+              <div class="metric"><span>Primary outcome</span><strong>RFQs</strong><small>Qualified enquiries</small></div>
+              <div class="metric"><span>Channels</span><strong>3</strong><small>Evaluate fit</small></div>
+            </div>
+            <div class="viz">
+              <header><span id="vizTitle">Campaign plan</span><span id="vizTag">Proposed</span></header>
+              <div id="viz">
+                <div class="vbar"><span>Google Search</span><span class="bar"><i style="--w:72%"></i></span><b></b></div>
+                <div class="vbar"><span>LinkedIn</span><span class="bar"><i style="--w:46%"></i></span><b></b></div>
+                <div class="vbar"><span>Meta</span><span class="bar"><i style="--w:30%"></i></span><b></b></div>
+              </div>
+            </div>
+          </div>
+          <aside class="app-dec" id="appDec">
+            <div class="ctx">Zephra's next move</div>
+            <h3 id="decTitle">Align the campaign to qualified demand.</h3>
+            <p id="decDesc">Use the business context to choose audiences, channel mix and messaging before creating assets.</p>
+            <div class="rule"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg><span id="decRule">Budget limit stays unchanged.</span></div>
+            <div class="rule"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg><span id="decNext">Review the plan before launch.</span></div>
+          </aside>
+        </div>
+        <div class="app-foot"><span><span class="pulse" aria-hidden="true"></span>Example workflow — no live accounts connected</span><span>Strategy → execution → learning</span></div>
+      </div>
+      <div class="showlinks"><a class="link" href="https://zephraai.com/product">Explore product capabilities <svg class="i fwd" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="link" href="https://zephraai.com/how-it-works">How Zephra works <svg class="i fwd" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ PLATFORM ═════════ -->
+<section class="section alt cv" id="platform" aria-labelledby="platform-title">
+  <div class="wrap">
+    <div class="pl-head">
+      <div class="reveal"><div class="eyebrow">Connected by intelligence</div><h2 id="platform-title">Make every part of your marketing work better together.</h2></div>
+      <div class="reveal" style="--d:1">
+        <p class="lead">Zephra brings your entire campaign together, powered by your business knowledge, marketing expertise and sales insights.</p>
+        <ul class="ticks"><li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Intelligently orchestrated</li><li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Continuously optimised</li><li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Focused on business outcomes</li></ul>
+        <a class="link" href="#product-demo">Explore the platform <svg class="i" aria-hidden="true"><use href="#i-up"/></svg></a>
+      </div>
+    </div>
+    <figure class="bento reveal" aria-label="Zephra AI coordinates six campaign capabilities, informed by lead quality, CRM signals and sales feedback.">
+      <a class="node spot n-top" href="#product-demo" data-stage="0"><span class="node-top"><span class="tile"><svg class="i" aria-hidden="true"><use href="#i-target"/></svg></span><span class="num">01</span></span><h3>Strategy &amp; audiences</h3><p>Know who to reach</p><svg class="i go" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+      <a class="node spot n-top" href="#product-demo" data-stage="1"><span class="node-top"><span class="tile"><svg class="i" aria-hidden="true"><use href="#i-spark"/></svg></span><span class="num">02</span></span><h3>Messaging &amp; creative</h3><p>Make every ad relevant</p><svg class="i go" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+      <a class="node spot n-top" href="#product-demo" data-stage="3"><span class="node-top"><span class="tile"><svg class="i" aria-hidden="true"><use href="#i-coins"/></svg></span><span class="num">03</span></span><h3>Campaigns &amp; budgets</h3><p>Make investment count</p><svg class="i go" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+      <div class="core inverse">
+        <div class="core-id"><svg class="core-mark" aria-hidden="true"><use href="#logo"/></svg><div><strong>Zephra AI</strong><small>Business context + Marketing expertise</small></div></div>
+        <ol class="loop" aria-label="Understand, Decide, Act, Learn"><li><span style="--k:0">Understand</span></li><li><span style="--k:1">Decide</span></li><li><span style="--k:2">Act</span></li><li><span style="--k:3">Learn</span></li></ol>
+      </div>
+      <a class="node spot n-bot" href="#product-demo" data-stage="2"><span class="node-top"><span class="tile"><svg class="i" aria-hidden="true"><use href="#i-layout"/></svg></span><span class="num">04</span></span><h3>Landing pages</h3><p>Turn interest into action</p><svg class="i go" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+      <a class="node spot n-bot" href="#product-demo" data-stage="4"><span class="node-top"><span class="tile"><svg class="i" aria-hidden="true"><use href="#i-chart"/></svg></span><span class="num">05</span></span><h3>Tracking &amp; analytics</h3><p>Measure what matters</p><svg class="i go" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+      <a class="node spot n-bot" href="#product-demo" data-stage="5"><span class="node-top"><span class="tile"><svg class="i" aria-hidden="true"><use href="#i-loop"/></svg></span><span class="num">06</span></span><h3>Optimisation</h3><p>Improve what works</p><svg class="i go" aria-hidden="true"><use href="#i-arrow-ur"/></svg></a>
+      <figcaption class="fb"><svg class="i" aria-hidden="true"><use href="#i-up"/></svg>Lead quality · CRM signals · Sales outcomes</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ═════════ BEYOND THE CLICK ═════════ -->
+<section class="section cv" id="intelligence" aria-labelledby="intel-title">
+  <div class="wrap">
+    <div class="head reveal"><div class="eyebrow">Beyond the click</div><h2 id="intel-title">More leads mean little if they don’t become business.</h2><p class="lead">Zephra connects campaign performance with lead quality and sales outcomes to decide what to improve next — even before a sale closes.</p></div>
+    <div class="card sc reveal">
+      <div class="sc-tabs" role="tablist" aria-label="Illustrative optimisation examples">
+        <button class="sc-tab" id="sct0" role="tab" type="button" aria-selected="true" aria-controls="scPanel">Lead quality</button>
+        <button class="sc-tab" id="sct1" role="tab" type="button" aria-selected="false" aria-controls="scPanel" tabindex="-1">Channel budget</button>
+        <button class="sc-tab" id="sct2" role="tab" type="button" aria-selected="false" aria-controls="scPanel" tabindex="-1">Landing pages</button>
+      </div>
+      <div class="sc-body" id="scPanel" role="tabpanel" aria-labelledby="sct0" tabindex="0">
+        <div>
+          <div class="sc-tag" id="scTag">Real estate · sample scenario</div>
+          <h3 id="scTitle">Cheap enquiries aren't always valuable.</h3>
+          <p id="scDesc">One audience produces more enquiries, but another generates more attended viewings. Zephra checks lead quality before recommending a change.</p>
+          <div class="next"><svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg><span id="scAction">Next move: propose a capped budget shift and monitor attended viewings.</span></div>
+        </div>
+        <div>
+          <div class="key">
+            <header><span id="keyTitle">Cost / viewing</span><span id="keyNote">Lower is better</span></header>
+            <div class="krow"><span>Audience A</span><span class="bar"><i style="--w:100%"></i></span><b>₹5,000</b></div>
+            <div class="krow best"><span>Audience B</span><span class="bar"><i style="--w:25%"></i></span><b>₹1,250</b></div>
+          </div>
+          <div id="scTable"><table><thead><tr><th scope="col">Sample metric</th><th scope="col">Audience A</th><th scope="col">Audience B</th></tr></thead><tbody><tr><th scope="row">Spend</th><td>₹30,000</td><td>₹30,000</td></tr><tr><th scope="row">Enquiries</th><td>120</td><td>60</td></tr><tr><th scope="row">Attended viewings</th><td>6</td><td class="win">24</td></tr><tr><th scope="row">Cost / viewing</th><td>₹5,000</td><td class="win">₹1,250</td></tr></tbody></table></div>
+        </div>
+      </div>
+      <div class="sc-foot">Illustrative data, not a customer case study or a performance guarantee.</div>
+    </div>
+    <p class="after-note reveal">Start with team feedback or connect CRM signals where available. <a class="link" href="https://zephraai.com/how-it-works">See how sales feedback guides decisions <svg class="i fwd" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+  </div>
+</section>
+
+<!-- ═════════ CHALLENGES ═════════ -->
+<section class="section alt cv" id="challenges" aria-labelledby="ch-title">
+  <div class="wrap">
+    <div class="head reveal"><div class="eyebrow">Choose your next step</div><h2 id="ch-title">Where can Zephra help you?</h2></div>
+    <div class="ch-grid">
+      <article class="card ch spot reveal"><span class="tile" aria-hidden="true"><svg class="i"><use href="#i-search"/></svg></span><h3>Already running ads but not seeing results?</h3><p>Find wasted spend and what could improve before committing more budget.</p><a class="link" href="https://zephraai.com/?signup=1">Get a free ad account assessment <svg class="i fwd" aria-hidden="true"><use href="#i-arrow"/></svg></a><small>10–15 min · Account connection required · No campaign changes</small></article>
+      <article class="card ch spot reveal" style="--d:1"><span class="tile" aria-hidden="true"><svg class="i"><use href="#i-spark"/></svg></span><h3>No team or marketing expertise?</h3><p>Share your goals. Let AI help create, launch and manage your campaigns.</p><a class="link" href="https://zephraai.com/demo">See how Zephra could work for you <svg class="i fwd" aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
+      <article class="card ch spot reveal"><span class="tile" aria-hidden="true"><svg class="i"><use href="#i-layers"/></svg></span><h3>Too many tools and people to manage?</h3><p>Coordinate creative, targeting, landing pages and campaign decisions in one place.</p><a class="link" href="#platform">Explore the platform <svg class="i fwd" aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
+      <article class="card ch spot reveal" style="--d:1"><span class="tile" aria-hidden="true"><svg class="i"><use href="#i-filter"/></svg></span><h3>Getting leads, but not enough customers?</h3><p>Use sales feedback to focus acquisition on enquiries worth pursuing.</p><a class="link" href="#intelligence">See sales-informed optimisation <svg class="i fwd" aria-hidden="true"><use href="#i-arrow"/></svg></a></article>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ CONTROL ═════════ -->
+<section class="section inverse ctl-sec cv" id="control" aria-labelledby="control-title">
+  <div class="wrap">
+    <div class="ctl">
+      <div class="reveal"><div class="eyebrow">Autonomy with accountability</div><h2 id="control-title">Let AI do the work.<br><span class="dim">Keep the decisions that matter.</span></h2><p class="lead">Zephra monitors performance, weighs the evidence and decides when to act — within the boundaries you set.</p></div>
+      <div class="dec-grid">
+        <article class="dec spot reveal" style="--c:var(--accent-text);--cs:var(--accent-soft)"><div class="dec-top"><span class="ev-ico" aria-hidden="true"><svg class="i"><use href="#i-bolt"/></svg></span><span class="tag">01 / Authorised</span></div><h3>Act.</h3><p>Make supported changes when evidence and permissions allow.</p></article>
+        <article class="dec spot reveal" style="--c:var(--gold-text);--cs:var(--gold-soft);--d:1"><div class="dec-top"><span class="ev-ico" aria-hidden="true"><svg class="i"><use href="#i-ask"/></svg></span><span class="tag">02 / Approval</span></div><h3>Ask.</h3><p>Request approval for significant or sensitive changes.</p></article>
+        <article class="dec spot reveal" style="--c:var(--blue-text);--cs:var(--blue-soft);--d:2"><div class="dec-top"><span class="ev-ico" aria-hidden="true"><svg class="i"><use href="#i-search"/></svg></span><span class="tag">03 / Diagnosis</span></div><h3>Investigate.</h3><p>Check campaign, tracking and sales signals when the cause is unclear.</p></article>
+        <article class="dec spot reveal" style="--c:var(--muted);--cs:var(--surface-3);--d:3"><div class="dec-top"><span class="ev-ico" aria-hidden="true"><svg class="i"><use href="#i-clock"/></svg></span><span class="tag">04 / Monitor</span></div><h3>Wait.</h3><p>Keep monitoring when there isn't enough evidence to act.</p></article>
+      </div>
+    </div>
+    <div class="bounds reveal">
+      <div><h3>Your marketing. Your rules. Your accounts.</h3><p>Review decisions and revoke account access anytime.</p></div>
+      <ul aria-label="Customer controls">
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Spending limits</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Approval rules</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Account permissions</li>
+        <li><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Change boundaries</li>
+      </ul>
+      <a class="link" href="https://zephraai.com/security">Explore trust and security <svg class="i fwd" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ TESTIMONIAL (placeholder — replace before publishing) ═════════ -->
+<section class="section cv" id="proof" aria-labelledby="proof-title">
+  <div class="wrap">
+    <div class="head center reveal"><div class="eyebrow">Customer testimonial</div><h2 id="proof-title">Hear from Klüber Lubrication.</h2></div>
+    <figure class="card quote reveal">
+      <span class="qmark" aria-hidden="true">“</span>
+      <blockquote>[Approved customer testimonial to be added]</blockquote>
+      <figcaption class="q-attr">
+        <div class="who"><span class="avatar" aria-hidden="true">KL</span><div><strong>Klüber Lubrication</strong><p>[Name · Designation]</p></div></div>
+        <span class="draft">Reserved space · not for publication yet</span>
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ═════════ FAQ ═════════ -->
+<section class="section alt cv" id="faq" aria-labelledby="faq-title">
+  <div class="wrap faq">
+    <div class="faq-side reveal">
+      <div class="eyebrow">Before you get started</div>
+      <h2 id="faq-title">Is Zephra right for you?</h2>
+      <p class="lead">Built for businesses where customer acquisition goes beyond the first visit: enquiries, quotes, consultations, appointments and longer sales journeys.</p>
+      <a class="link" href="https://zephraai.com/industries">Explore industry use cases <svg class="i fwd" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <div class="card price-box"><strong>Fixed monthly subscription.</strong><p>Ad spend is separate.</p><a class="link" href="https://zephraai.com/pricing">View pricing <svg class="i fwd" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+    </div>
+    <div class="faq-list reveal" style="--d:1">
+      <details><summary>Can I start without existing campaigns or marketing expertise?<span class="pm" aria-hidden="true"></span></summary><p>Yes. Start with your goals, customer context and budget. Zephra helps plan and build campaigns. You review and authorise supported actions.</p></details>
+      <details><summary>Can I keep my existing agency or team?<span class="pm" aria-hidden="true"></span></summary><p>Yes. Zephra can work alongside your team or agency with permissions and approvals configured to suit your workflow.</p></details>
+      <details><summary>Do I need a CRM?<span class="pm" aria-hidden="true"></span></summary><p>No CRM is needed for the assessment. For sales-informed optimisation, connect available CRM signals or share feedback from your team.</p></details>
+      <details><summary>How is it different from Google or Meta’s AI?<span class="pm" aria-hidden="true"></span></summary><p>Zephra coordinates campaign elements across channels and uses available lead-quality and sales feedback alongside ad-platform signals.</p></details>
+      <details><summary>Does it guarantee results?<span class="pm" aria-hidden="true"></span></summary><p>No. It optimises based on available evidence. Results depend on the offer, market, budget and sales process.</p></details>
+      <details><summary>Can I explore it before connecting my accounts?<span class="pm" aria-hidden="true"></span></summary><p>Yes. A demo requires no ad-account access. A free assessment requires an account connection but does not change campaigns.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ CLOSING CTA ═════════ -->
+<section class="section cv" id="get-started" aria-labelledby="close-title">
+  <div class="wrap">
+    <div class="close-panel inverse reveal">
+      <div class="eyebrow">Make growth work better</div>
+      <h2 id="close-title">Give your marketing the attention it deserves.</h2>
+      <p>See how Zephra could work for your business.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="https://zephraai.com/demo">Book a demo <svg class="i" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-ghost" href="https://zephraai.com/?signup=1">Run a free assessment</a>
+      </div>
+      <p class="trust"><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>30-minute demo · No ad-account access required to book</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ═════════ FOOTER ═════════ -->
+<footer class="footer" id="footer">
+  <div class="wrap">
+    <div class="f-grid">
+      <div class="f-brand"><a class="wordmark" href="#top" aria-label="Zephra AI home"><svg class="mark" aria-hidden="true"><use href="#logo"/></svg>zephra<em>AI</em></a><p>Make growth work better.<br>AI marketing for businesses that want better results with less effort.</p></div>
+      <div class="col"><h4>Product</h4><a href="#platform">Platform</a><a href="https://zephraai.com/how-it-works">How it works</a><a href="#control">Trust &amp; control</a><a href="https://zephraai.com/pricing">Pricing</a></div>
+      <div class="col"><h4>Explore</h4><a href="https://zephraai.com/industries">Who it's for</a><a href="#product-demo">Product preview</a><a href="https://zephraai.com/?signup=1">Free assessment</a><a href="https://zephraai.com/demo">Book a demo</a></div>
+      <div class="col"><h4>Company</h4><a href="https://zephraai.com/about">About Zephra</a><a href="mailto:hello@zephraai.com">hello@zephraai.com</a><a href="https://zephraai.com/security">Security</a></div>
+    </div>
+    <div class="legal">
+      <span>© 2026 Zephra · A Growthsynth product</span>
+      <div class="seg" role="group" aria-label="Colour theme"><button type="button" data-theme-set="system" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-monitor"/></svg>Auto</button><button type="button" data-theme-set="light" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-sun"/></svg>Light</button><button type="button" data-theme-set="dark" aria-pressed="false"><svg class="i" aria-hidden="true"><use href="#i-moon"/></svg>Dark</button></div>
+      <span>Homepage design prototype · Product preview uses illustrative data.</span>
+    </div>
+  </div>
+  <div class="f-giant" aria-hidden="true">zephra</div>
+</footer>
+
+<div class="m-cta" id="mCta" inert><a class="btn btn-primary" href="https://zephraai.com/demo">Book a demo</a><a class="btn btn-ghost" href="https://zephraai.com/?signup=1">Free assessment</a></div>
+
+<script>
+(()=>{'use strict';
+const d=document,root=d.documentElement,$=id=>d.getElementById(id),$$=(s,c=d)=>Array.from(c.querySelectorAll(s));
+const mq=q=>matchMedia(q),onMQ=(m,f)=>m.addEventListener?m.addEventListener('change',f):m.addListener(f);
+const reduce=mq('(prefers-reduced-motion: reduce)').matches,hasIO='IntersectionObserver' in window;
+const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
+const restart=(el,c)=>{el.classList.remove(c);void el.offsetWidth;el.classList.add(c)};
+const setIcon=(btn,id)=>btn.querySelector('use').setAttribute('href',id);
+const visible=(el,cb,th=.25)=>{if(!hasIO){cb(true);return}new IntersectionObserver(es=>cb(es[es.length-1].isIntersecting),{threshold:th}).observe(el)};
+/* Roving keyboard support for horizontal tab lists */
+const tabKeys=(tabs,pick)=>tabs.forEach((b,j)=>b.addEventListener('keydown',e=>{const n=tabs.length,k=e.key;let i;
+  if(k==='ArrowRight'||k==='ArrowDown')i=(j+1)%n;else if(k==='ArrowLeft'||k==='ArrowUp')i=(j-1+n)%n;else if(k==='Home')i=0;else if(k==='End')i=n-1;else return;
+  e.preventDefault();pick(i);tabs[i].focus()}));
+
+/* ── Theme: nav toggle + Auto/Light/Dark segments, circular reveal where supported ── */
+const lightMQ=mq('(prefers-color-scheme: light)'),tMeta=d.querySelector('meta[name="theme-color"]'),themeBtn=$('themeBtn'),segBtns=$$('[data-theme-set]');
+const getPref=()=>{const s=store.get('zephra-theme');return s==='light'||s==='dark'?s:'system'};
+const resolve=p=>p==='system'?(lightMQ.matches?'light':'dark'):p;
+function paint(t){root.setAttribute('data-theme',t);tMeta.setAttribute('content',t==='dark'?'#060b10':'#f8f7f4');
+  const l=t==='dark'?'Switch to light theme':'Switch to dark theme';themeBtn.setAttribute('aria-label',l);themeBtn.title=l;
+  const p=getPref();segBtns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.themeSet===p)))}
+function setTheme(p,origin){store.set('zephra-theme',p==='system'?null:p);const next=resolve(p);
+  if(next===root.getAttribute('data-theme')||!origin||reduce||typeof d.startViewTransition!=='function'){paint(next);return}
+  const r=origin.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,rad=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+  const vt=d.startViewTransition(()=>paint(next));
+  vt.ready.then(()=>root.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${rad}px at ${x}px ${y}px)`]},{duration:600,easing:'cubic-bezier(.2,.8,.2,1)',pseudoElement:'::view-transition-new(root)'})).catch(()=>{})}
+paint(root.getAttribute('data-theme')==='light'?'light':'dark');
+themeBtn.addEventListener('click',()=>setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark',themeBtn));
+segBtns.forEach(b=>b.addEventListener('click',()=>setTheme(b.dataset.themeSet,b)));
+onMQ(lightMQ,()=>{if(getPref()==='system')paint(resolve('system'))});
+
+/* ── Announcement ── */
+$('annClose').addEventListener('click',()=>{root.classList.add('no-ann');store.set('zephra-ann','0');d.querySelector('.wordmark').focus()});
+
+/* ── Nav: hairline on scroll ── */
+const nav=$('nav');let ticking=false;
+const onScroll=()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{nav.classList.toggle('scrolled',scrollY>4);ticking=false})};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* ── Mega menu: hover (mouse), click/tap, keyboard, Escape, outside click ── */
+const dd=$('dd'),pBtn=$('platformBtn'),mega=$('mega'),fine=mq('(hover: hover) and (pointer: fine)');let megaT=0,hoverAt=0;
+const megaOpen=()=>mega.classList.contains('open');
+const setMega=o=>{clearTimeout(megaT);mega.classList.toggle('open',o);pBtn.setAttribute('aria-expanded',String(o))};
+pBtn.addEventListener('click',()=>{if(megaOpen()&&performance.now()-hoverAt<500)return;setMega(!megaOpen())});
+dd.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse'||!fine.matches)return;clearTimeout(megaT);if(!megaOpen()){hoverAt=performance.now();setMega(true)}});
+dd.addEventListener('pointerleave',e=>{if(e.pointerType!=='mouse'||!fine.matches)return;clearTimeout(megaT);megaT=setTimeout(()=>setMega(false),220)});
+dd.addEventListener('focusout',e=>{if(!dd.contains(e.relatedTarget))setMega(false)});
+mega.addEventListener('click',e=>{if(e.target.closest('a'))setMega(false)});
+d.addEventListener('pointerdown',e=>{if(megaOpen()&&!dd.contains(e.target))setMega(false)});
+
+/* ── Mobile drawer ── */
+const menuBtn=$('menuBtn'),drawer=$('drawer');const drawerOpen=()=>drawer.classList.contains('open');
+function setDrawer(o){if(o)drawer.style.top=Math.max(0,nav.getBoundingClientRect().bottom)+'px';
+  drawer.classList.toggle('open',o);drawer.inert=!o;menuBtn.setAttribute('aria-expanded',String(o));menuBtn.setAttribute('aria-label',o?'Close menu':'Open menu');d.body.classList.toggle('lock',o)}
+menuBtn.addEventListener('click',()=>setDrawer(!drawerOpen()));
+drawer.addEventListener('click',e=>{if(e.target.closest('a'))setDrawer(false)});
+onMQ(mq('(min-width: 961px)'),e=>{if(e.matches)setDrawer(false)});
+d.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(megaOpen()){setMega(false);pBtn.focus()}if(drawerOpen()){setDrawer(false);menuBtn.focus()}});
+
+/* ── Rotating headline ── */
+(()=>{const words=$$('.rot-word'),dots=$$('.rot-dot'),tg=$('rotToggle'),cnt=$('rotCount');let i=0,t=0,play=!reduce;const pad=n=>String(n).padStart(2,'0');
+  const show=n=>{i=(n+words.length)%words.length;words.forEach((w,j)=>w.classList.toggle('on',j===i));dots.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));cnt.textContent=pad(i+1)+' / '+pad(words.length)};
+  const sched=()=>{clearInterval(t);if(play&&!d.hidden)t=setInterval(()=>show(i+1),3600)};
+  const setPlay=p=>{play=p;const l=p?'Pause headline rotation':'Play headline rotation';tg.setAttribute('aria-label',l);tg.title=l;setIcon(tg,p?'#i-pause':'#i-play');sched()};
+  dots.forEach((b,j)=>b.addEventListener('click',()=>{show(j);setPlay(false)}));tg.addEventListener('click',()=>setPlay(!play));
+  d.addEventListener('visibilitychange',sched);show(0);setPlay(play)})();
+
+/* ── Hero decision feed ── */
+(()=>{const con=$('console'),feed=$('feed'),evs=$$('.ev',feed),tg=$('feedToggle');let i=0,t=0,play=!reduce,vis=true,hold=false;
+  const show=n=>{i=(n+evs.length)%evs.length;evs.forEach((e,j)=>e.classList.toggle('on',j===i))};
+  const sched=()=>{clearInterval(t);const run=play&&vis&&!hold&&!d.hidden;feed.classList.toggle('playing',run);if(run)t=setInterval(()=>show(i+1),3400)};
+  tg.addEventListener('click',()=>{play=!play;const l=play?'Pause decision feed':'Play decision feed';tg.setAttribute('aria-label',l);tg.title=l;setIcon(tg,play?'#i-pause':'#i-play');sched()});
+  evs.forEach((e,j)=>e.addEventListener('click',()=>{show(j);sched()}));
+  con.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hold=true;sched()}});con.addEventListener('pointerleave',()=>{hold=false;sched()});
+  con.addEventListener('focusin',()=>{hold=true;sched()});con.addEventListener('focusout',e=>{if(!con.contains(e.relatedTarget)){hold=false;sched()}});
+  const ap=$('approveBtn');ap.addEventListener('click',()=>{const ev=ap.closest('.ev');ev.classList.add('approved');ev.querySelector('.ev-state').textContent='Approved';
+    const ok=d.createElement('span');ok.className='ok';ok.tabIndex=-1;ok.innerHTML='<svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Approved in this demo · no live account changed';
+    ap.replaceWith(ok);ok.focus({preventScroll:true});$('feedLive').textContent='Approved in this demo. No live account was changed.'});
+  visible(con,v=>{vis=v;sched()},.2);d.addEventListener('visibilitychange',sched)})();
+
+/* ── Animated explainer: leads flow from channels, through Zephra, into the funnel ── */
+(()=>{const stage=$('howStage'),tabs=$$('.hstep'),cap=$('howCap'),playBtn=$('howPlay'),layer=$('particles'),NS='http://www.w3.org/2000/svg',DUR=6500;
+  const CAPS=['Zephra starts with your business context — goals, customers and budget.',
+    'Campaigns go live on Google, Meta and LinkedIn. Enquiries start to arrive.',
+    'Sales feedback reveals which channels bring qualified leads and customers — not just volume.',
+    'Budget shifts toward what produces customers — within your spend cap, with approval for big changes.'];
+  const SHARE=[[.60,.13,.27],[.60,.13,.27],[.60,.13,.27],[.50,.13,.37]];   /* illustrative: ₹6k of ₹60k moves to LinkedIn */
+  const QUAL=[.3,.12,.6];                                                   /* illustrative share of qualified leads per channel */
+  const CH=[[[168,90],[216,90],[216,200],[264,200]],[[168,200],[200,200],[232,200],[264,200]],[[168,310],[216,310],[216,200],[264,200]]];
+  const OUT=[[[376,200],[414,200],[414,110],[452,110]],[[376,200],[400,200],[428,200],[452,200]],[[376,200],[414,200],[414,290],[452,290]]];
+  const CTX=[[320,62],[320,90],[320,118],[320,144]],FB=[[540,318],[540,386],[320,386],[320,256]];
+  const bez=(P,t)=>{const u=1-t,a=u*u*u,b=3*u*u*t,c=3*u*t*t,e=t*t*t;return[a*P[0][0]+b*P[1][0]+c*P[2][0]+e*P[3][0],a*P[0][1]+b*P[1][1]+c*P[2][1]+e*P[3][1]]};
+  const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+  const funs=[$('fun0'),$('fun1'),$('fun2')],pcts=$$('.s-pct',stage),fills=$$('.chn .s-fill',stage);
+  let step=0,auto=!reduce,vis=false,timer=0,raf=0,last=0,acc=0,parts=[],pool=[];
+  const get=()=>{let c=pool.pop();if(!c){c=d.createElementNS(NS,'circle');c.setAttribute('r','4')}layer.appendChild(c);return c};
+  const free=p=>{p.el.remove();pool.push(p.el)};
+  const pickCh=()=>{const w=SHARE[step],r=Math.random();return r<w[0]?0:r<w[0]+w[1]?1:2};
+  function spawn(){if(step===0){parts.push({k:'ctx',t:0,dur:1.1,el:get(),cls:'p ctx'});return}
+    const ch=pickCh();parts.push({k:'in',ch,t:0,dur:1.05+Math.random()*.25,el:get(),cls:'p lead'})}
+  function tick(now){raf=0;const dt=Math.min(.05,(now-(last||now))/1000);last=now;acc+=dt;
+    const every=step===0?.55:step===3?.24:.3;while(acc>every){acc-=every;if(parts.length<46)spawn()}
+    for(let n=parts.length-1;n>=0;n--){const p=parts[n];p.t+=dt/p.dur;let pt,op=1;
+      if(p.k==='ctx'){pt=bez(CTX,ease(Math.min(1,p.t)));op=p.t>.85?(1-p.t)/.15:1}
+      else if(p.k==='in'){pt=bez(CH[p.ch],ease(Math.min(1,p.t)));if(p.t>=1){p.k='core';p.t=0;p.dur=.3}}
+      else if(p.k==='core'){pt=[320,200];op=0;if(p.t>=1){let dest=0;
+          if(step>=2&&Math.random()<QUAL[p.ch])dest=Math.random()<.38?2:1;
+          p.k='out';p.t=0;p.dur=.85;p.dest=dest;p.cls='p '+(dest===2?'c':dest===1?'q':'lead')}}
+      else if(p.k==='out'){pt=bez(OUT[p.dest],ease(Math.min(1,p.t)));if(p.t>=1){const f=funs[p.dest];restart(f,'hit');
+          if(p.dest===2&&step>=2){p.k='fb';p.t=0;p.dur=1.5;p.cls='p c'}else p.t=9}}
+      else if(p.k==='fb'){pt=bez(FB,Math.min(1,p.t));op=.85}
+      if(p.t>=1&&p.k!=='core'&&p.k!=='in'&&p.k!=='out'||p.t>=9){free(p);parts.splice(n,1);continue}
+      if(pt){p.el.setAttribute('cx',pt[0].toFixed(1));p.el.setAttribute('cy',pt[1].toFixed(1))}
+      p.el.setAttribute('class',p.cls);p.el.style.opacity=op}
+    if(running())raf=requestAnimationFrame(tick)}
+  const running=()=>vis&&!d.hidden&&!reduce;
+  const loop=()=>{if(running()&&!raf){last=0;raf=requestAnimationFrame(tick)}};
+  function show(n){step=(n+4)%4;stage.dataset.step=step;stage.setAttribute('aria-labelledby','hs'+step);cap.textContent=CAPS[step];
+    tabs.forEach((b,j)=>{const on=j===step;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1;b.classList.remove('playing')});
+    SHARE[step].forEach((s,j)=>{pcts[j].textContent=Math.round(s*100)+'%';fills[j].style.setProperty('--s',s)})}
+  function sched(){clearTimeout(timer);tabs.forEach(b=>b.classList.remove('playing'));if(!auto||!vis||d.hidden)return;
+    restart(tabs[step],'playing');timer=setTimeout(()=>{show(step+1);sched()},DUR)}
+  function setAuto(a){auto=a;const l=a?'Pause animation':'Play animation';playBtn.setAttribute('aria-label',l);playBtn.title=l;setIcon(playBtn,a?'#i-pause':'#i-play');sched()}
+  tabs.forEach((b,j)=>b.addEventListener('click',()=>{show(j);setAuto(false)}));
+  tabKeys(tabs,i=>{show(i);setAuto(false)});
+  playBtn.addEventListener('click',()=>setAuto(!auto));
+  visible(stage,v=>{vis=v;sched();loop()},.2);
+  d.addEventListener('visibilitychange',()=>{sched();loop()});
+  show(0);setAuto(auto)})();
+
+/* ── Product demo: six stages, autoplay with progress, deep links ── */
+(()=>{const S=[
+{title:'Start with the business goal.',desc:'Generate relevant enquiries from operations and procurement teams.',status:'Planning',metrics:[['Monthly budget','₹60k','Defined limit'],['Primary outcome','RFQs','Qualified enquiries'],['Channels','3','Evaluate fit']],viztitle:'Campaign plan',viztag:'Proposed',bars:[['Google Search',72],['LinkedIn',46],['Meta',30]],decision:'Align the campaign to qualified demand.',detail:'Use the business context to choose audiences, channel mix and messaging before creating assets.',rule:'Budget limit stays unchanged.',next:'Review the plan before launch.'},
+{title:'Create for the right audience.',desc:'Messaging and creative built around the customer need.',status:'Drafts',metrics:[['Concepts','3','For review'],['Audience','Ops','Decision makers'],['Offer','RFQ','Consistent CTA']],viztitle:'Creative concepts',viztag:'Draft',bars:[['Reduce downtime',85],['Improve reliability',62],['Request a quote',48]],decision:'Keep the message aligned.',detail:'Generate concepts tied to buying requirements, not generic awareness claims.',rule:'Brand and offer stay consistent.',next:'Review assets before publishing.'},
+{title:'Connect the ad to the page.',desc:'Create a relevant landing experience for the same offer.',status:'Review',metrics:[['Page variant','B','Draft'],['Form fields','4','Proposed'],['CTA','RFQ','Matches ad']],viztitle:'Landing-page structure',viztag:'Draft',bars:[['Offer & proof',85],['Product fit',65],['Enquiry form',48]],decision:'Remove unnecessary friction.',detail:'Match the campaign promise and ask for information useful to qualification.',rule:'Publishing needs approval in this example.',next:'Track qualified enquiries after launch.'},
+{title:'Launch with a defined objective.',desc:'Campaigns, assets and measurement aligned before launch.',status:'Review',metrics:[['Spend limit','₹60k','No increase'],['Campaigns','3','Proposed'],['Tracking','Ready','Verify setup']],viztitle:'Proposed channel allocation',viztag:'Review',bars:[['Google Ads',60],['LinkedIn Ads',27],['Meta Ads',13]],vals:['60%','27%','13%'],decision:'Check readiness before launch.',detail:'Review settings, assets, landing pages and measurement. Launch only under configured permissions.',rule:'Total spend stays within the cap.',next:'Confirm launch and monitor delivery.'},
+{title:'Measure what matters.',desc:'Connect campaign events with available qualification feedback.',status:'Monitoring',metrics:[['Enquiries','80','Sample'],['Qualified','22','Sample'],['Opportunities','8','Sample']],viztitle:'Example acquisition funnel',viztag:'Sample counts',bars:[['Enquiries',100],['Qualified',27.5],['Opportunities',10]],vals:['80','22','8'],decision:'Look beyond the form fill.',detail:'Use customer fit and sales feedback to understand which acquisition signals are meaningful.',rule:'Check event delivery and data quality.',next:'Gather more feedback before drawing conclusions.'},
+{title:'Improve the next decision.',desc:'Identify a potential shift based on cost and lead quality.',status:'Needs review',metrics:[['Spend cap','₹60k','Unchanged'],['Test shift','₹6k','Proposed'],['Review','30d','Example window']],viztitle:'Sample qualified leads by channel',viztag:'Illustrative',bars:[['Google Ads',80],['LinkedIn Ads',65],['Meta Ads',25]],decision:'Test a change, not an assumption.',detail:'Propose a limited budget adjustment where the evidence supports testing. Keep monitoring results.',rule:'Approval needed for this example.',next:'Review qualification and cost per opportunity.'}];
+  const tabs=$$('.dtab'),list=$('dtabs'),panel=$('demoPanel'),main=$('appMain'),dec=$('appDec'),playBtn=$('demoPlay'),mEls=$$('.metric',$('metrics')),vEls=$$('.vbar',$('viz')),DUR=5600;
+  let cur=0,auto=!reduce,vis=false,t=0;
+  function render(n){cur=(n+S.length)%S.length;const s=S[cur];
+    tabs.forEach((b,j)=>{const on=j===cur;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1;b.classList.remove('playing')});
+    panel.setAttribute('aria-labelledby','dtab'+cur);$('appCrumb').textContent=tabs[cur].dataset.label;
+    $('workTitle').textContent=s.title;$('workDesc').textContent=s.desc;$('workStatus').textContent=s.status;
+    mEls.forEach((m,j)=>{const v=s.metrics[j];m.children[0].textContent=v[0];m.children[1].textContent=v[1];m.children[2].textContent=v[2]});
+    $('vizTitle').textContent=s.viztitle;$('vizTag').textContent=s.viztag;
+    vEls.forEach((r,j)=>{const b=s.bars[j];r.children[0].textContent=b[0];r.querySelector('i').style.setProperty('--w',b[1]+'%');r.children[2].textContent=s.vals?s.vals[j]:''});
+    $('decTitle').textContent=s.decision;$('decDesc').textContent=s.detail;$('decRule').textContent=s.rule;$('decNext').textContent=s.next;
+    restart(main,'swap');restart(dec,'swap');
+    const b=tabs[cur];if(list.scrollWidth>list.clientWidth+2)list.scrollTo({left:b.offsetLeft-(list.clientWidth-b.offsetWidth)/2,behavior:reduce?'auto':'smooth'})}
+  function sched(){clearTimeout(t);tabs.forEach(b=>b.classList.remove('playing'));if(!auto||!vis||d.hidden)return;restart(tabs[cur],'playing');t=setTimeout(()=>{render(cur+1);sched()},DUR)}
+  function setAuto(a){auto=a;const l=a?'Pause autoplay':'Play autoplay';playBtn.setAttribute('aria-label',l);playBtn.title=l;setIcon(playBtn,a?'#i-pause':'#i-play');sched()}
+  function pick(n){main.setAttribute('aria-live','polite');dec.setAttribute('aria-live','polite');render(n);setAuto(false)}
+  tabs.forEach((b,j)=>b.addEventListener('click',()=>pick(j)));tabKeys(tabs,pick);
+  playBtn.addEventListener('click',()=>setAuto(!auto));
+  d.addEventListener('click',e=>{const a=e.target.closest('[data-stage]');if(a)pick(+a.dataset.stage)});
+  visible($('demoBox'),v=>{vis=v;sched()},.3);d.addEventListener('visibilitychange',sched);setAuto(auto)})();
+
+/* ── Beyond the click: scenario tabs ── */
+(()=>{const SC=[
+{tag:'Real estate · sample scenario',title:"Cheap enquiries aren't always valuable.",desc:'One audience produces more enquiries, but another generates more attended viewings. Zephra checks lead quality before recommending a change.',action:'Next move: propose a capped budget shift and monitor attended viewings.',cols:['Sample metric','Audience A','Audience B'],rows:[['Spend','₹30,000','₹30,000'],['Enquiries','120','60'],['Attended viewings','6','24'],['Cost / viewing','₹5,000','₹1,250']],key:{label:'Cost / viewing',note:'Lower is better',v:[5000,1250],best:1},hl:[[2,2],[3,2]]},
+{tag:'B2B services · sample scenario',title:'The cheapest lead is not the best channel.',desc:'Google generates more enquiries, but LinkedIn has more qualified opportunities. A small sample calls for a controlled test, not a sweeping change.',action:'Next move: propose a limited reallocation, subject to approval and learning limits.',cols:['Sample metric','Google','LinkedIn'],rows:[['Spend','₹40,000','₹40,000'],['Enquiries','80','40'],['Opportunities','4','8'],['Cost / opportunity','₹10,000','₹5,000']],key:{label:'Cost / opportunity',note:'Lower is better',v:[10000,5000],best:1},hl:[[2,2],[3,2]]},
+{tag:'Professional services · sample scenario',title:'The landing page should keep the promise.',desc:'A specific consultation offer leads visitors to a generic page. Zephra can prepare a more relevant variant and track qualification after it is published.',action:'Next move: test an aligned page, with approval before publishing.',cols:['Element','Current','Proposed'],rows:[['Offer','Our services','Consultation'],['Form','9 fields','4 fields'],['CTA','Learn more','Book a call'],['Evaluation','Form fills','Qualified leads']],key:{label:'Form fields',note:'Fewer is simpler',v:[9,4],best:1},hl:[[1,2],[3,2]]}];
+  const tabs=$$('.sc-tab'),panel=$('scPanel'),rows=$$('.krow');
+  const fmt=(v,lbl)=>/fields/i.test(lbl)?String(v):'₹'+v.toLocaleString('en-IN');
+  function render(i){const s=SC[i];tabs.forEach((b,j)=>{const on=j===i;b.setAttribute('aria-selected',String(on));b.tabIndex=on?0:-1});
+    panel.setAttribute('aria-labelledby','sct'+i);
+    $('scTag').textContent=s.tag;$('scTitle').textContent=s.title;$('scDesc').textContent=s.desc;$('scAction').textContent=s.action;
+    $('keyTitle').textContent=s.key.label;$('keyNote').textContent=s.key.note;const max=Math.max(...s.key.v);
+    rows.forEach((r,j)=>{r.children[0].textContent=s.cols[j+1];r.querySelector('i').style.setProperty('--w',(s.key.v[j]/max*100)+'%');r.children[2].textContent=fmt(s.key.v[j],s.key.label);r.classList.toggle('best',j===s.key.best)});
+    const hl=new Set(s.hl.map(x=>x.join(',')));
+    $('scTable').innerHTML='<table><caption class="sr-only">'+s.title+' Sample data.</caption><thead><tr>'+s.cols.map(c=>'<th scope="col">'+c+'</th>').join('')+'</tr></thead><tbody>'+
+      s.rows.map((r,ri)=>'<tr><th scope="row">'+r[0]+'</th>'+[1,2].map(ci=>'<td'+(hl.has(ri+','+ci)?' class="win"':'')+'>'+r[ci]+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+    restart(panel,'swap')}
+  tabs.forEach((b,j)=>b.addEventListener('click',()=>render(j)));tabKeys(tabs,render);
+  d.addEventListener('click',e=>{const a=e.target.closest('[data-sc]');if(a)render(+a.dataset.sc)});
+  render(0)})();
+
+/* ── Results: 100-dot grid, count-up numbers, scroll reveals ── */
+$$('[data-dots]').forEach(el=>{const on=+el.dataset.dots;let h='';for(let k=0;k<100;k++)h+='<i'+(k<on?' class="on"':'')+' style="--k:'+k+'"></i>';el.innerHTML=h});
+const counts=$$('.count'),animate=hasIO&&!reduce;
+const countUp=el=>{const to=+el.dataset.to,pre=el.dataset.pre||'',suf=el.dataset.suf||'',t0=performance.now(),dur=1400;
+  const f=t=>{const p=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-p,4);el.textContent=pre+Math.round(to*e)+suf;if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
+if(animate)counts.forEach(c=>c.textContent=(c.dataset.pre||'')+'0'+(c.dataset.suf||''));
+const rev=$$('.reveal');
+if(animate){const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');$$('.count',e.target).forEach(countUp);io.unobserve(e.target)}),{rootMargin:'0px 0px -6% 0px',threshold:.1});rev.forEach(el=>io.observe(el))}
+else rev.forEach(el=>el.classList.add('in'));
+
+/* ── Pointer spotlight on cards (fine pointers only, rAF-throttled) ── */
+if(fine.matches&&!reduce){let raf=0,pe=null;d.addEventListener('pointermove',e=>{pe=e;if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const el=pe.target.closest&&pe.target.closest('.spot');if(!el)return;
+  const r=el.getBoundingClientRect();el.style.setProperty('--mx',(pe.clientX-r.left)+'px');el.style.setProperty('--my',(pe.clientY-r.top)+'px')})},{passive:true})}
+
+/* ── Mobile sticky CTA: shown after the hero, hidden near the closing CTA and footer ── */
+(()=>{const mc=$('mCta');if(!hasIO)return;const st={top:true,'get-started':false,footer:false};
+  const io=new IntersectionObserver(es=>{es.forEach(e=>st[e.target.id]=e.isIntersecting);const show=!st.top&&!st['get-started']&&!st.footer;mc.classList.toggle('show',show);mc.inert=!show});
+  ['top','get-started','footer'].forEach(id=>io.observe($(id)))})();
+})();
+</script>
+</body>
+</html>
